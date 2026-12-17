@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="400" viewBox="0 0 720 400" font-family="Inter, 'Segoe UI', system-ui, sans-serif">
+  <rect width="720" height="400" rx="16" fill="#021018"/>
+  <!-- top boxes -->
+  <rect x="60" y="28" width="200" height="72" rx="10" fill="#e6fbff"/>
+  <text x="160" y="60" text-anchor="middle" fill="#02222b" font-size="17" font-weight="800">Processor (CPU)</text>
+  <text x="160" y="82" text-anchor="middle" fill="#2a4a55" font-size="13">does the work</text>
+  <rect x="300" y="28" width="200" height="72" rx="10" fill="#0a3a45" stroke="#2fd3d9" stroke-width="2"/>
+  <text x="400" y="60" text-anchor="middle" fill="#2fd3d9" font-size="17" font-weight="700">Main memory</text>
+  <text x="400" y="82" text-anchor="middle" fill="#8fb0b8" font-size="13">code + data</text>
+  <!-- bottom boxes -->
+  <rect x="60" y="232" width="200" height="72" rx="10" fill="#0b3a2e" stroke="#39f29a" stroke-width="2"/>
+  <text x="160" y="264" text-anchor="middle" fill="#39f29a" font-size="17" font-weight="700">Input interface</text>
+  <text x="160" y="286" text-anchor="middle" fill="#8fb0b8" font-size="13">e.g. keypad</text>
+  <rect x="300" y="232" width="200" height="72" rx="10" fill="#0b3a2e" stroke="#39f29a" stroke-width="2"/>
+  <text x="400" y="264" text-anchor="middle" fill="#39f29a" font-size="17" font-weight="700">Output interface</text>
+  <text x="400" y="286" text-anchor="middle" fill="#8fb0b8" font-size="13">e.g. display</text>
+  <!-- bus: three lines -->
+  <line x1="40" y1="150" x2="500" y2="150" stroke="#2fd3d9" stroke-width="5" stroke-linecap="round"/>
+  <line x1="40" y1="166" x2="500" y2="166" stroke="#39f29a" stroke-width="5" stroke-linecap="round"/>
+  <line x1="40" y1="182" x2="500" y2="182" stroke="#f5c76b" stroke-width="5" stroke-linecap="round"/>
+  <!-- connectors -->
+  <g stroke="#8fb0b8" stroke-width="3">
+    <line x1="160" y1="100" x2="160" y2="148"/><line x1="400" y1="100" x2="400" y2="148"/>
+    <line x1="160" y1="184" x2="160" y2="232"/><line x1="400" y1="184" x2="400" y2="232"/>
+  </g>
+  <g fill="#8fb0b8"><circle cx="160" cy="150" r="4"/><circle cx="400" cy="150" r="4"/><circle cx="160" cy="182" r="4"/><circle cx="400" cy="182" r="4"/></g>
+  <!-- bus legend -->
+  <text x="524" y="128" fill="#e6f4f6" font-size="15" font-weight="700">System bus</text>
+  <circle cx="530" cy="150" r="5" fill="#2fd3d9"/><text x="542" y="155" fill="#e6f4f6" font-size="14"><tspan font-weight="700">Address</tspan><tspan fill="#8fb0b8"> · where</tspan></text>
+  <circle cx="530" cy="166" r="5" fill="#39f29a"/><text x="542" y="171" fill="#e6f4f6" font-size="14"><tspan font-weight="700">Data</tspan><tspan fill="#8fb0b8"> · what</tspan></text>
+  <circle cx="530" cy="182" r="5" fill="#f5c76b"/><text x="542" y="187" fill="#e6f4f6" font-size="14"><tspan font-weight="700">Control</tspan><tspan fill="#8fb0b8"> · read/write</tspan></text>
+  <!-- support strip -->
+  <text x="40" y="344" fill="#8fb0b8" font-size="13" font-weight="600" letter-spacing="1">ALSO NEEDED</text>
+  <g font-size="14" font-weight="600">
+    <rect x="40" y="356" width="196" height="30" rx="15" fill="#062433" stroke="#14394a"/><text x="138" y="376" text-anchor="middle" fill="#e6f4f6">⏱ Clock circuitry</text>
+    <rect x="248" y="356" width="196" height="30" rx="15" fill="#062433" stroke="#14394a"/><text x="346" y="376" text-anchor="middle" fill="#e6f4f6">↺ Reset circuitry</text>
+    <rect x="456" y="356" width="196" height="30" rx="15" fill="#062433" stroke="#14394a"/><text x="554" y="376" text-anchor="middle" fill="#e6f4f6">⚡ Power supply</text>
+  </g>
+</svg>

@@ -1,0 +1,739 @@
+[
+  {
+    "slug": "day-18-utilising-whois",
+    "title": "Day 18: Utilising WHOIS",
+    "date": "2026-12-18",
+    "tags": [
+      "Journey",
+      "HackTheBox",
+      "Web"
+    ],
+    "summary": "Section 3 — WHOIS in practice: three scenarios (phishing, malware C2, threat-intel) where the pattern across fields is the intelligence, reading a real record in four blocks (registration, owner, status locks, name servers), and legit-vs-suspicious as one mental model."
+  },
+  {
+    "slug": "walkthrough-htb-info-gathering-web-pt3",
+    "title": "Walkthrough: HTB Information Gathering — Utilising WHOIS",
+    "date": "2026-12-18",
+    "tags": [
+      "Walkthrough",
+      "HackTheBox",
+      "Web"
+    ],
+    "summary": "Section 3: three scenarios where WHOIS cracks a case (phishing, malware C2, threat-intel attribution), installing and running whois, reading a record in four blocks, legit vs suspicious signals, and the privacy-proxy reality — exercise answers withheld."
+  },
+  {
+    "slug": "day-17-info-gathering-begins",
+    "title": "Day 17: Starting Information Gathering",
+    "date": "2026-12-17",
+    "tags": [
+      "Journey",
+      "HackTheBox",
+      "Web"
+    ],
+    "summary": "New module — Information Gathering - Web Edition. Section 1 (active vs passive recon, and why you spend the passive/silent budget first) and section 2 (WHOIS, the internet's phonebook). Plus I added pagination to the blog so it loads fast and doesn't scroll forever."
+  },
+  {
+    "slug": "walkthrough-htb-info-gathering-web-pt1",
+    "title": "Walkthrough: HTB Information Gathering — Introduction (Active vs Passive Recon)",
+    "date": "2026-12-17",
+    "tags": [
+      "Walkthrough",
+      "HackTheBox",
+      "Web"
+    ],
+    "summary": "Section 1: what web reconnaissance is and its four goals, then the core split — active recon (scanning, banner grabbing, spidering; higher detection) vs passive recon (search engines, WHOIS, DNS, archives; near-zero detection). Spend the passive budget first."
+  },
+  {
+    "slug": "walkthrough-htb-info-gathering-web-pt2",
+    "title": "Walkthrough: HTB Information Gathering — WHOIS",
+    "date": "2026-12-17",
+    "tags": [
+      "Walkthrough",
+      "HackTheBox",
+      "Web"
+    ],
+    "summary": "Section 2: WHOIS as the internet's phonebook — whois <domain>, the record fields (registrar, contacts, dates, name servers), its ARPANET-era history, why it matters for recon (personnel, infrastructure, history), and the GDPR redaction reality check."
+  },
+  {
+    "slug": "day-16-burp-scanner",
+    "title": "Day 16: Burp & ZAP Scanner + module complete",
+    "date": "2026-12-16",
+    "tags": [
+      "journal",
+      "htb",
+      "burp-suite",
+      "web-proxies"
+    ],
+    "summary": "Sections 12–15 plus the Skills Assessment, in one sitting — Burp Scanner (Pro), ZAP Scanner (free), Extensions (Turbo Intruder beats the throttle), the wrap-up, and a four-part capstone chaining interception, decoding, fuzzing and tool-proxying. Using Web Proxies: complete."
+  },
+  {
+    "slug": "walkthrough-htb-using-web-proxies-pt10",
+    "title": "Walkthrough: HTB Using Web Proxies — Burp Scanner",
+    "date": "2026-12-16",
+    "tags": [
+      "walkthrough",
+      "htb",
+      "burp-suite",
+      "scanner",
+      "web-proxies"
+    ],
+    "summary": "Section 12: Burp Scanner end to end — scope, Crawler, Passive vs Active scan, and Reporting. Pro-only, intrusive, and why the raw report is never your final deliverable."
+  },
+  {
+    "slug": "walkthrough-htb-using-web-proxies-pt11",
+    "title": "Walkthrough: HTB Using Web Proxies — ZAP Scanner",
+    "date": "2026-12-16",
+    "tags": [
+      "walkthrough",
+      "htb",
+      "zap",
+      "scanner",
+      "web-proxies"
+    ],
+    "summary": "Section 13: ZAP Scanner, the free equivalent of Burp Scanner — Spider, the HUD, auto passive scan, Active Scan, and HTML/XML/Markdown reports. Plus why the exercise needs you to exploit the High finding, not just scan."
+  },
+  {
+    "slug": "walkthrough-htb-using-web-proxies-pt12",
+    "title": "Walkthrough: HTB Using Web Proxies — Extensions & Module Wrap-Up",
+    "date": "2026-12-16",
+    "tags": [
+      "walkthrough",
+      "htb",
+      "burp-suite",
+      "zap",
+      "web-proxies"
+    ],
+    "summary": "Sections 14 & 15: Burp's BApp Store and ZAP's Marketplace (Turbo Intruder, Param Miner, Autorize, Retire.js), the module's closing thoughts, and a recap of the whole eight-skill web-proxy toolkit."
+  },
+  {
+    "slug": "walkthrough-htb-using-web-proxies-pt13",
+    "title": "Walkthrough: HTB Using Web Proxies — Skills Assessment",
+    "date": "2026-12-16",
+    "tags": [
+      "walkthrough",
+      "htb",
+      "burp-suite",
+      "skills-assessment",
+      "web-proxies"
+    ],
+    "summary": "The module's capstone: re-enabling a disabled button, peeling a multiply-encoded cookie, fuzzing a half-md5 cookie while re-encoding every payload, and proxying Metasploit to capture a request. Four skills chained — method only, all flags withheld."
+  },
+  {
+    "slug": "day-15-proxying-tools",
+    "title": "Day 15: Proxying tools, Intruder & ZAP Fuzzer",
+    "date": "2026-12-15",
+    "tags": [
+      "Journey",
+      "HackTheBox",
+      "Web"
+    ],
+    "summary": "Three sections: routing CLI tools (curl, proxychains, Metasploit) through Burp/ZAP, Burp Intruder for web fuzzing, then ZAP Fuzzer — the unthrottled free equivalent, with payload processors."
+  },
+  {
+    "slug": "walkthrough-htb-using-web-proxies-pt8",
+    "title": "Walkthrough: HTB Using Web Proxies — Burp Intruder (Web Fuzzing)",
+    "date": "2026-12-15",
+    "tags": [
+      "Walkthrough",
+      "HackTheBox",
+      "Web"
+    ],
+    "summary": "Burp's built-in web fuzzer: Send to Intruder, payload positions with § and attack types (Sniper vs Cluster bomb), loading a wordlist, payload processing (skip-regex), Grep-Match on 200 OK, and reading results — plus the Community 1-req/sec throttle."
+  },
+  {
+    "slug": "walkthrough-htb-using-web-proxies-pt9",
+    "title": "Walkthrough: HTB Using Web Proxies — ZAP Fuzzer",
+    "date": "2026-12-15",
+    "tags": [
+      "Walkthrough",
+      "HackTheBox",
+      "Web"
+    ],
+    "summary": "ZAP's fuzzer vs Burp Intruder: Attack → Fuzz, Fuzz Locations, Payloads (File Fuzzers / built-in wordlists), Processors (MD5, URL-encode, Script), Options (threads, Depth vs Breadth) — and why no throttle makes it the better free fuzzer."
+  },
+  {
+    "slug": "walkthrough-htb-using-web-proxies-pt7",
+    "title": "Walkthrough: HTB Using Web Proxies — Proxying Command-Line Tools",
+    "date": "2026-12-15",
+    "tags": [
+      "Walkthrough",
+      "HackTheBox",
+      "Web"
+    ],
+    "summary": "Why proxy a tool at all, pointing curl (-x), proxychains (/etc/proxychains.conf) and Metasploit (set PROXIES) at 127.0.0.1:8080, reading their requests in HTTP history, and the general thick-client pattern."
+  },
+  {
+    "slug": "day-14-repeating-requests",
+    "title": "Day 14: Repeating requests & encoding",
+    "date": "2026-12-14",
+    "tags": [
+      "Journey",
+      "HackTheBox",
+      "Web"
+    ],
+    "summary": "Two sections today: Burp Repeater / ZAP Request Editor for the manual enumeration loop, then encoding/decoding — URL-encoding request data and decoding Base64 cookies, and why Base64 is not encryption."
+  },
+  {
+    "slug": "walkthrough-htb-using-web-proxies-pt6",
+    "title": "Walkthrough: HTB Using Web Proxies — Encoding & Decoding",
+    "date": "2026-12-14",
+    "tags": [
+      "Walkthrough",
+      "HackTheBox",
+      "Web"
+    ],
+    "summary": "Why request data has to be URL-encoded (space, & and #), Burp's Decoder and Inspector vs ZAP's Encoder/Decoder/Hash (Ctrl+E), decoding a Base64 cookie and the is_admin lesson, Smart decode, and peeling multi-layer encodings one at a time."
+  },
+  {
+    "slug": "walkthrough-htb-using-web-proxies-pt5",
+    "title": "Walkthrough: HTB Using Web Proxies — Repeating Requests (Repeater)",
+    "date": "2026-12-14",
+    "tags": [
+      "Walkthrough",
+      "HackTheBox",
+      "Web"
+    ],
+    "summary": "Proxy history, Burp Repeater (Ctrl+R, Send, Inspector, Change Request Method) and ZAP's Open/Resend with Request Editor, what repeating is for, and a Repeater-vs-intercept comparison."
+  },
+  {
+    "slug": "day-13-automatic-modification",
+    "title": "Day 13: Automatic modification",
+    "date": "2026-12-13",
+    "tags": [
+      "Journey",
+      "HackTheBox",
+      "Web"
+    ],
+    "summary": "Match and Replace in Burp (Replacer in ZAP): rewriting the User-Agent on every request, and making a response-body HTML edit persist across refreshes."
+  },
+  {
+    "slug": "walkthrough-htb-using-web-proxies-pt4",
+    "title": "Walkthrough: HTB Using Web Proxies — Automatic Modification (Match & Replace / Replacer)",
+    "date": "2026-12-13",
+    "tags": [
+      "Walkthrough",
+      "HackTheBox",
+      "Web"
+    ],
+    "summary": "Match and Replace vs ZAP Replacer: rule anatomy (Type/Match/Replace), rewriting the User-Agent header on every request, regex vs plain match, and response-body rules that make a client-side unlock persist."
+  },
+  {
+    "slug": "day-12-response-interception",
+    "title": "Day 12: Intercepting responses",
+    "date": "2026-12-12",
+    "tags": [
+      "Journey",
+      "HackTheBox",
+      "Web"
+    ],
+    "summary": "Editing the server's response before the browser renders it: unlocking a 'numbers only' field by rewriting its HTML, and why client-side restrictions are never security."
+  },
+  {
+    "slug": "walkthrough-htb-using-web-proxies-pt3",
+    "title": "Walkthrough: HTB Using Web Proxies — Intercepting & Editing Responses",
+    "date": "2026-12-12",
+    "tags": [
+      "Walkthrough",
+      "HackTheBox",
+      "Web"
+    ],
+    "summary": "Intercepting the response as well as the request: enabling it in Burp vs ZAP, rewriting page HTML to re-enable disabled controls and strip input limits, and a request-vs-response comparison."
+  },
+  {
+    "slug": "day-11-web-proxies",
+    "title": "Day 11: Starting Using Web Proxies",
+    "date": "2026-12-11",
+    "tags": [
+      "Journey",
+      "HackTheBox",
+      "Web"
+    ],
+    "summary": "New module: Burp Suite and ZAP, a man-in-the-middle I set up myself, and why HTTPS only breaks open when you trust the proxy's CA."
+  },
+  {
+    "slug": "walkthrough-htb-using-web-proxies-pt1",
+    "title": "Walkthrough: HTB Using Web Proxies — Proxies, Setup & the CA Certificate",
+    "date": "2026-12-11",
+    "tags": [
+      "Walkthrough",
+      "HackTheBox",
+      "Web"
+    ],
+    "summary": "What a web proxy is (and how it differs from Wireshark), Burp Community vs Pro vs ZAP, FoxyProxy on 127.0.0.1:8080, the port-8080 clash, and why trusting the proxy's CA makes HTTPS readable."
+  },
+  {
+    "slug": "walkthrough-htb-using-web-proxies-pt2",
+    "title": "Walkthrough: HTB Using Web Proxies — Intercepting & Editing Requests",
+    "date": "2026-12-11",
+    "tags": [
+      "Walkthrough",
+      "HackTheBox",
+      "Web"
+    ],
+    "summary": "Turning interception on in Burp and ZAP, forward vs drop, reading a paused request, and the core lesson: client-side validation isn't security because the server only sees what arrives."
+  },
+  {
+    "slug": "day-10-web-requests",
+    "title": "Day 10: Web Requests complete",
+    "date": "2026-12-10",
+    "tags": [
+      "Journey",
+      "HackTheBox",
+      "Web"
+    ],
+    "summary": "All eight sections in one day: URLs and cURL, HTTPS, headers, methods, Basic Auth, POST and cookies, and a CRUD API I could change without logging in."
+  },
+  {
+    "slug": "notes-sc1006-ch2-data-in-memory",
+    "title": "SC1006 Notes: Chapter 2 — Data Organisation in Memory",
+    "date": "2026-12-10",
+    "tags": [
+      "Study",
+      "SC1006"
+    ],
+    "summary": "The memory hierarchy, signed vs unsigned and C type sizes, big vs little endian, ASCII and Unicode, arrays, C vs Pascal strings, pointers, and why struct padding makes member order matter. With diagrams and 10 practice questions."
+  },
+  {
+    "slug": "notes-sc1006-ch1-intro",
+    "title": "SC1006 Notes: Chapter 1 — Classes of Computers & Harvard vs von Neumann",
+    "date": "2026-12-10",
+    "tags": [
+      "Study",
+      "SC1006"
+    ],
+    "summary": "Supercomputers vs microcomputers vs embedded systems, Harvard vs von Neumann (and why modern CPUs are both), inside a microcomputer, the iPad 2's A5 SoC, 10 practice questions and a week-by-week SC1006 roadmap."
+  },
+  {
+    "slug": "walkthrough-htb-web-requests-pt7",
+    "title": "Walkthrough: HTB Web Requests — CRUD API & Module Complete",
+    "date": "2026-12-10",
+    "tags": [
+      "Walkthrough",
+      "HackTheBox",
+      "Web"
+    ],
+    "summary": "Create, read, update and delete through a REST API with cURL and jq, PUT vs PATCH, the four questions to ask every API, and a map of the whole module."
+  },
+  {
+    "slug": "walkthrough-htb-web-requests-pt6",
+    "title": "Walkthrough: HTB Web Requests — POST, Cookies & JSON",
+    "date": "2026-12-10",
+    "tags": [
+      "Walkthrough",
+      "HackTheBox",
+      "Web"
+    ],
+    "summary": "GET vs POST, logging in with curl -d, session cookies with -b (and checking their flags), session hijacking and fixation, JSON APIs with Content-Type, and Copy as Fetch."
+  },
+  {
+    "slug": "walkthrough-htb-web-requests-pt5",
+    "title": "Walkthrough: HTB Web Requests — GET & Basic Auth",
+    "date": "2026-12-10",
+    "tags": [
+      "Walkthrough",
+      "HackTheBox",
+      "Web"
+    ],
+    "summary": "Watching what a page really requests, HTTP Basic Auth three ways in cURL, why the Authorization header is just Base64, Basic vs Bearer (and why JWTs aren't encrypted), and Copy as cURL."
+  },
+  {
+    "slug": "walkthrough-htb-web-requests-pt4",
+    "title": "Walkthrough: HTB Web Requests — Methods & Status Codes",
+    "date": "2026-12-10",
+    "tags": [
+      "Walkthrough",
+      "HackTheBox",
+      "Web"
+    ],
+    "summary": "GET, POST, HEAD, PUT, DELETE, OPTIONS and PATCH with the risk of each, safe vs idempotent, method tampering, and what each common status code tells a tester."
+  },
+  {
+    "slug": "walkthrough-htb-web-requests-pt3",
+    "title": "Walkthrough: HTB Web Requests — HTTP Headers",
+    "date": "2026-12-10",
+    "tags": [
+      "Walkthrough",
+      "HackTheBox",
+      "Web"
+    ],
+    "summary": "General, entity, request, response and security headers with the attack behind each: Host injection, request smuggling, open redirects, cookie flags, CSP, HSTS and CORS."
+  },
+  {
+    "slug": "walkthrough-htb-web-requests-pt2",
+    "title": "Walkthrough: HTB Web Requests — HTTPS, Requests & Responses",
+    "date": "2026-12-10",
+    "tags": [
+      "Walkthrough",
+      "HackTheBox",
+      "Web"
+    ],
+    "summary": "HTTP vs HTTPS in Wireshark, the TLS upgrade and SSL stripping, what HTTPS doesn't hide, the parts of a request and response, curl -v's > and < lines, and the DevTools Network tab."
+  },
+  {
+    "slug": "walkthrough-htb-web-requests-pt1",
+    "title": "Walkthrough: HTB Web Requests — HTTP, URLs & cURL",
+    "date": "2026-12-10",
+    "tags": [
+      "Walkthrough",
+      "HackTheBox",
+      "Web"
+    ],
+    "summary": "What HTTP is, every part of a URL (and why the fragment never reaches the server), what happens when a page loads, /etc/hosts, and the cURL flags worth memorising."
+  },
+  {
+    "slug": "day-9-web-servers",
+    "title": "Day 9: Introduction to Web Applications complete",
+    "date": "2026-12-09",
+    "tags": [
+      "Journey",
+      "HackTheBox",
+      "Web"
+    ],
+    "summary": "Six sections to finish the module: web servers, databases, APIs and my first real IDOR, common web bugs, CVSS, and the plan to build an app and break it."
+  },
+  {
+    "slug": "walkthrough-htb-intro-to-web-apps-pt11",
+    "title": "Walkthrough: HTB Intro to Web Applications — Module Complete & Next Steps",
+    "date": "2026-12-09",
+    "tags": [
+      "Walkthrough",
+      "HackTheBox",
+      "Web"
+    ],
+    "summary": "Module done: HTB's build-it-yourself next steps, my plan for a vulnerable notes app, the recommended modules, a map of all ten parts and the five lessons that stuck."
+  },
+  {
+    "slug": "walkthrough-htb-intro-to-web-apps-pt10",
+    "title": "Walkthrough: HTB Intro to Web Applications — Public Vulnerabilities & CVSS",
+    "date": "2026-12-09",
+    "tags": [
+      "Walkthrough",
+      "HackTheBox",
+      "Web"
+    ],
+    "summary": "Finding versions, searching for public exploits with searchsploit and NVD, CVSS v2 vs v3 bands, reading a vector string, and why Shellshock was really a Bash bug."
+  },
+  {
+    "slug": "walkthrough-htb-intro-to-web-apps-pt9",
+    "title": "Walkthrough: HTB Intro to Web Applications — Common Web Vulnerabilities",
+    "date": "2026-12-09",
+    "tags": [
+      "Walkthrough",
+      "HackTheBox",
+      "Web"
+    ],
+    "summary": "Broken authentication vs access control, the ' or 0=0 # bypass explained character by character, file-upload web shells, command injection operators, SQLi, and how to classify a CVE."
+  },
+  {
+    "slug": "walkthrough-htb-intro-to-web-apps-pt8",
+    "title": "Walkthrough: HTB Intro to Web Applications — Frameworks & APIs",
+    "date": "2026-12-09",
+    "tags": [
+      "Walkthrough",
+      "HackTheBox",
+      "Web"
+    ],
+    "summary": "Laravel, Express, Django and Rails (and their classic mistakes), GET vs POST, SOAP and XXE, REST and HTTP methods, and changing one ID in a URL to find an IDOR."
+  },
+  {
+    "slug": "walkthrough-htb-intro-to-web-apps-pt7",
+    "title": "Walkthrough: HTB Intro to Web Applications — Databases",
+    "date": "2026-12-09",
+    "tags": [
+      "Walkthrough",
+      "HackTheBox",
+      "Web"
+    ],
+    "summary": "Relational tables, keys and JOINs, the four NoSQL models, how PHP talks to MySQL, and how that code becomes SQL injection (and how prepared statements fix it)."
+  },
+  {
+    "slug": "walkthrough-htb-intro-to-web-apps-pt6",
+    "title": "Walkthrough: HTB Intro to Web Applications — Web Servers",
+    "date": "2026-12-09",
+    "tags": [
+      "Walkthrough",
+      "HackTheBox",
+      "Web"
+    ],
+    "summary": "What a web server does, reading HTTP status codes like a tester (403 vs 404, 500 as a clue), cURL, and Apache vs NGINX vs IIS with the security angle of each."
+  },
+  {
+    "slug": "day-8-html-css-js",
+    "title": "Day 8: From HTML to XSS and CSRF",
+    "date": "2026-12-08",
+    "tags": [
+      "Journey",
+      "HackTheBox",
+      "Web"
+    ],
+    "summary": "Eight sections in one day: HTML, CSS and JavaScript, then sensitive data exposure, HTML injection, my first XSS, CSRF, and the start of the back end."
+  },
+  {
+    "slug": "walkthrough-htb-intro-to-web-apps-pt5",
+    "title": "Walkthrough: HTB Intro to Web Applications — CSRF & Back End Servers",
+    "date": "2026-12-08",
+    "tags": [
+      "Walkthrough",
+      "HackTheBox",
+      "Web"
+    ],
+    "summary": "How CSRF borrows a victim's session, classic CSRF vs XSS-driven requests, tokens and SameSite, then back-end servers and stacks (LAMP, WAMP, WINS) and why fingerprinting them matters."
+  },
+  {
+    "slug": "walkthrough-htb-intro-to-web-apps-pt4",
+    "title": "Walkthrough: HTB Intro to Web Applications — HTML Injection & XSS",
+    "date": "2026-12-08",
+    "tags": [
+      "Walkthrough",
+      "HackTheBox",
+      "Web"
+    ],
+    "summary": "Why innerHTML is dangerous, HTML injection, the three types of XSS, the <img onerror> payload explained piece by piece, cookie theft, and how to prevent it."
+  },
+  {
+    "slug": "walkthrough-htb-intro-to-web-apps-pt3",
+    "title": "Walkthrough: HTB Intro to Web Applications — Sensitive Data Exposure",
+    "date": "2026-12-08",
+    "tags": [
+      "Walkthrough",
+      "HackTheBox",
+      "Web"
+    ],
+    "summary": "Secrets hiding in page source: how to view it (even with right-click disabled), what to look for, and why obfuscation isn't a fix."
+  },
+  {
+    "slug": "walkthrough-htb-intro-to-web-apps-pt2",
+    "title": "Walkthrough: HTB Intro to Web Applications — CSS & JavaScript",
+    "date": "2026-12-08",
+    "tags": [
+      "Walkthrough",
+      "HackTheBox",
+      "Web"
+    ],
+    "summary": "CSS syntax and why hidden isn't protected, how JavaScript edits the DOM, Ajax, JS frameworks, and the client-side security lessons that lead to XSS."
+  },
+  {
+    "slug": "walkthrough-htb-intro-to-web-apps-pt1",
+    "title": "Walkthrough: HTB Intro to Web Applications — Layout, Front vs Back End & HTML",
+    "date": "2026-12-08",
+    "tags": [
+      "Walkthrough",
+      "HackTheBox",
+      "Web"
+    ],
+    "summary": "What a web app is, common real-world flaws (IDOR, broken access control), infrastructure models, front vs back end, whitebox vs blackbox, HTML, the DOM and URL encoding."
+  },
+  {
+    "slug": "day-7-front-vs-back-end",
+    "title": "Day 7: Front end vs back end",
+    "date": "2026-12-07",
+    "tags": [
+      "Journey",
+      "HackTheBox",
+      "Web"
+    ],
+    "summary": "Whitebox vs blackbox, and why real security has to live on the back end. One week logged."
+  },
+  {
+    "slug": "day-6-web-app-layout",
+    "title": "Day 6: Web application layout",
+    "date": "2026-12-06",
+    "tags": [
+      "Journey",
+      "HackTheBox",
+      "Web"
+    ],
+    "summary": "Infrastructure, components and architecture, and why a one-server web app is a flat network in disguise."
+  },
+  {
+    "slug": "day-5-web-apps-begin",
+    "title": "Day 5: Starting web applications",
+    "date": "2026-12-05",
+    "tags": [
+      "Journey",
+      "HackTheBox",
+      "Web"
+    ],
+    "summary": "New module, section 1: the real-world flaws that keep showing up, and the one mistake behind IDOR and broken access control."
+  },
+  {
+    "slug": "day-4-networking-complete",
+    "title": "Day 4: Introduction to Networking complete",
+    "date": "2026-12-04",
+    "tags": [
+      "Journey",
+      "HackTheBox",
+      "Networking"
+    ],
+    "summary": "Subnetting, ARP, VLAN hopping and cryptography. Two modules down."
+  },
+  {
+    "slug": "walkthrough-htb-intro-to-networking-pt3",
+    "title": "Walkthrough: HTB Intro to Networking — Wi-Fi, VLAN Hopping & Cryptography",
+    "date": "2026-12-04",
+    "tags": [
+      "Walkthrough",
+      "HackTheBox",
+      "Networking"
+    ],
+    "summary": "Module complete: Wi-Fi security, VPNs and IPsec, VLANs and the double-tagging attack, Diffie-Hellman, Kerberos and TLS, IP spoofing, and AES cipher modes."
+  },
+  {
+    "slug": "walkthrough-htb-intro-to-networking-pt2",
+    "title": "Walkthrough: HTB Intro to Networking — IP, Subnetting, MAC & ARP",
+    "date": "2026-12-04",
+    "tags": [
+      "Walkthrough",
+      "HackTheBox",
+      "Networking"
+    ],
+    "summary": "The TCP/IP model, IPv4 and private ranges, subnetting worked step by step, MAC addresses and ARP spoofing, IPv6, and TCP vs UDP."
+  },
+  {
+    "slug": "walkthrough-htb-intro-to-networking-pt1",
+    "title": "Walkthrough: HTB Intro to Networking — Network Types, Proxies & the OSI Model",
+    "date": "2026-12-03",
+    "tags": [
+      "Walkthrough",
+      "HackTheBox",
+      "Networking"
+    ],
+    "summary": "Flat vs segmented networks, WAN/LAN/VPN, the 8 topologies, what a proxy really is, and the OSI vs TCP/IP models with encapsulation."
+  },
+  {
+    "slug": "day-3-linux-fundamentals-complete",
+    "title": "Day 3: Linux Fundamentals complete",
+    "date": "2026-12-03",
+    "tags": [
+      "Journey",
+      "HackTheBox",
+      "Linux"
+    ],
+    "summary": "30 sections done. A map of all six walkthroughs, the five lessons that stuck, and what's next."
+  },
+  {
+    "slug": "walkthrough-htb-linux-fundamentals-logs",
+    "title": "Walkthrough: HTB Linux Fundamentals — Logs, Solaris & Shortcuts",
+    "date": "2026-12-03",
+    "tags": [
+      "Walkthrough",
+      "HackTheBox",
+      "Linux"
+    ],
+    "summary": "Reading auth.log like an analyst, Linux vs Solaris commands, and the terminal shortcuts worth making habits."
+  },
+  {
+    "slug": "walkthrough-htb-linux-fundamentals-security",
+    "title": "Walkthrough: HTB Linux Fundamentals — Containers, Hardening & Firewalls",
+    "date": "2026-12-03",
+    "tags": [
+      "Walkthrough",
+      "HackTheBox",
+      "Linux"
+    ],
+    "summary": "Docker vs VMs (and why the docker group = root), network config and NAC models, RDP vs VNC, a hardening checklist, and how iptables rules work."
+  },
+  {
+    "slug": "walkthrough-htb-linux-fundamentals-services",
+    "title": "Walkthrough: HTB Linux Fundamentals — Services, Cron & File Systems",
+    "date": "2026-12-03",
+    "tags": [
+      "Walkthrough",
+      "HackTheBox",
+      "Linux"
+    ],
+    "summary": "Day 3: packages, systemctl and signals, cron as a backdoor, plaintext vs encrypted services, quick web servers, rsync backups and file systems."
+  },
+  {
+    "slug": "walkthrough-htb-linux-fundamentals-filtering",
+    "title": "Walkthrough: HTB Linux Fundamentals — Pipes, Filters & Users",
+    "date": "2026-12-02",
+    "tags": [
+      "Walkthrough",
+      "HackTheBox",
+      "Linux"
+    ],
+    "summary": "Chaining find, grep and wc with pipes, my grep case-sensitivity mistake, netstat and ps aux for attack surface, curl filtering, and user management."
+  },
+  {
+    "slug": "walkthrough-htb-linux-fundamentals-files",
+    "title": "Walkthrough: HTB Linux Fundamentals — Navigating & Finding Files",
+    "date": "2026-12-02",
+    "tags": [
+      "Walkthrough",
+      "HackTheBox",
+      "Linux"
+    ],
+    "summary": "ls -la and how to read it, hidden dotfiles, inodes, stat and timestamps, /var/backups, which and find."
+  },
+  {
+    "slug": "walkthrough-htb-linux-fundamentals-system-info",
+    "title": "Walkthrough: HTB Linux Fundamentals — System Information",
+    "date": "2026-12-02",
+    "tags": [
+      "Walkthrough",
+      "HackTheBox",
+      "Linux"
+    ],
+    "summary": "man pages, SSH login, whoami/id/hostname, uname (and why the dash matters), and reading ifconfig output."
+  },
+  {
+    "slug": "day-2-learning-how-to-learn",
+    "title": "Day 2: Learning how to learn",
+    "date": "2026-12-02",
+    "tags": [
+      "Journey",
+      "HackTheBox",
+      "Mindset"
+    ],
+    "summary": "HTB Learning Process: active vs passive learning, precise questions, documentation, and why 1.01^365 beats 1.00^365."
+  },
+  {
+    "slug": "walkthrough-htb-intro-to-academy",
+    "title": "Walkthrough: HTB Academy — Intro to Academy",
+    "date": "2026-12-01",
+    "tags": [
+      "Walkthrough",
+      "HackTheBox",
+      "Cybersecurity"
+    ],
+    "summary": "Signed up for HTB Academy (student plan): the Pwnbox, spawning a target, and grabbing the proof from IP:PORT."
+  },
+  {
+    "slug": "walkthrough-linux-fundamentals-pt1",
+    "title": "Walkthrough: Linux Fundamentals (Part 1)",
+    "date": "2026-12-01",
+    "tags": [
+      "Walkthrough",
+      "Linux",
+      "Cybersecurity"
+    ],
+    "summary": "ls, cd, cat, grep and shell operators (&, &&, >, >>), with screenshots and a cheat sheet."
+  },
+  {
+    "slug": "walkthrough-start-your-cyber-journey",
+    "title": "Walkthrough: Start Your Cyber Security Journey",
+    "date": "2026-12-01",
+    "tags": [
+      "Walkthrough",
+      "Cybersecurity"
+    ],
+    "summary": "Offensive and defensive security intros, the phishing side quest, and the researcher's toolkit: Shodan, VirusTotal, CVE and man pages."
+  },
+  {
+    "slug": "day-1-the-tide-turns",
+    "title": "Day 1: The tide turns",
+    "date": "2026-12-01",
+    "tags": [
+      "Journey",
+      "Cybersecurity"
+    ],
+    "summary": "Why I'm starting this log, plus my first TryHackMe labs: attacking and defending FakeBank, spotting phishing, and the researcher's toolkit."
+  },
+  {
+    "slug": "about",
+    "title": "About Tides",
+    "date": "2026-12-01",
+    "tags": []
+  }
+]

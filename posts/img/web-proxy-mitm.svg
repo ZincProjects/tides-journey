@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="330" viewBox="0 0 720 330" font-family="Inter, 'Segoe UI', system-ui, sans-serif">
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#8fb0b8"/></marker>
+  </defs>
+  <rect width="720" height="330" rx="16" fill="#021018"/>
+  <text x="360" y="36" text-anchor="middle" fill="#e6f4f6" font-size="17" font-weight="700">How a web proxy sits in the middle</text>
+  <!-- boxes -->
+  <rect x="30" y="80" width="170" height="96" rx="12" fill="#0a3a45" stroke="#2fd3d9" stroke-width="2"/>
+  <text x="115" y="118" text-anchor="middle" fill="#2fd3d9" font-size="17" font-weight="700">Browser</text>
+  <text x="115" y="140" text-anchor="middle" fill="#8fb0b8" font-size="12">FoxyProxy → 127.0.0.1:8080</text>
+  <text x="115" y="158" text-anchor="middle" fill="#8fb0b8" font-size="12">trusts the proxy's CA</text>
+
+  <rect x="275" y="64" width="170" height="128" rx="12" fill="#e6fbff"/>
+  <text x="360" y="100" text-anchor="middle" fill="#02222b" font-size="17" font-weight="800">Burp / ZAP</text>
+  <text x="360" y="122" text-anchor="middle" fill="#2a4a55" font-size="12">listening on 127.0.0.1:8080</text>
+  <g font-size="12" font-weight="700" text-anchor="middle">
+    <rect x="292" y="136" width="64" height="22" rx="11" fill="#2fd3d9"/><text x="324" y="151" fill="#02222b">view</text>
+    <rect x="364" y="136" width="64" height="22" rx="11" fill="#39f29a"/><text x="396" y="151" fill="#02222b">edit</text>
+    <rect x="292" y="162" width="64" height="22" rx="11" fill="#f5c76b"/><text x="324" y="177" fill="#02222b">drop</text>
+    <rect x="364" y="162" width="64" height="22" rx="11" fill="#ff8a7a"/><text x="396" y="177" fill="#02222b">replay</text>
+  </g>
+
+  <rect x="520" y="80" width="170" height="96" rx="12" fill="#0b3a2e" stroke="#39f29a" stroke-width="2"/>
+  <text x="605" y="118" text-anchor="middle" fill="#39f29a" font-size="17" font-weight="700">Web server</text>
+  <text x="605" y="140" text-anchor="middle" fill="#8fb0b8" font-size="12">sees normal requests</text>
+  <text x="605" y="158" text-anchor="middle" fill="#8fb0b8" font-size="12">from the proxy</text>
+
+  <!-- arrows -->
+  <line x1="204" y1="112" x2="270" y2="112" stroke="#8fb0b8" stroke-width="2.5" marker-end="url(#ar)"/>
+  <line x1="270" y1="144" x2="204" y2="144" stroke="#8fb0b8" stroke-width="2.5" marker-end="url(#ar)"/>
+  <line x1="449" y1="112" x2="515" y2="112" stroke="#8fb0b8" stroke-width="2.5" marker-end="url(#ar)"/>
+  <line x1="515" y1="144" x2="449" y2="144" stroke="#8fb0b8" stroke-width="2.5" marker-end="url(#ar)"/>
+  <text x="237" y="104" text-anchor="middle" fill="#8fb0b8" font-size="11">request</text>
+  <text x="237" y="162" text-anchor="middle" fill="#8fb0b8" font-size="11">response</text>
+  <text x="482" y="104" text-anchor="middle" fill="#8fb0b8" font-size="11">request</text>
+  <text x="482" y="162" text-anchor="middle" fill="#8fb0b8" font-size="11">response</text>
+
+  <!-- TLS lanes -->
+  <rect x="30" y="214" width="415" height="34" rx="8" fill="#062433" stroke="#2fd3d9" stroke-dasharray="5 4"/>
+  <text x="237" y="236" text-anchor="middle" fill="#2fd3d9" font-size="13" font-weight="600">HTTPS #1 · cert signed by Burp/ZAP's own CA</text>
+  <rect x="275" y="256" width="415" height="34" rx="8" fill="#062433" stroke="#39f29a" stroke-dasharray="5 4"/>
+  <text x="482" y="278" text-anchor="middle" fill="#39f29a" font-size="13" font-weight="600">HTTPS #2 · the site's real certificate</text>
+  <text x="360" y="314" text-anchor="middle" fill="#8fb0b8" font-size="12">Two encrypted connections. The proxy decrypts in between, so the browser must trust its CA.</text>
+</svg>

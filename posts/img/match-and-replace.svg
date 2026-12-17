@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="300" viewBox="0 0 720 300" font-family="Inter, 'Segoe UI', system-ui, sans-serif">
+  <defs>
+    <marker id="ar3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#8fb0b8"/></marker>
+  </defs>
+  <rect width="720" height="300" rx="16" fill="#021018"/>
+  <text x="360" y="36" text-anchor="middle" fill="#e6f4f6" font-size="17" font-weight="700">Match &amp; Replace: a rule that fires on every message</text>
+
+  <rect x="30" y="86" width="140" height="70" rx="12" fill="#0a3a45" stroke="#2fd3d9" stroke-width="2"/>
+  <text x="100" y="118" text-anchor="middle" fill="#2fd3d9" font-size="15" font-weight="700">Browser</text>
+  <text x="100" y="138" text-anchor="middle" fill="#8fb0b8" font-size="12">sends request</text>
+
+  <rect x="250" y="70" width="220" height="102" rx="12" fill="#e6fbff"/>
+  <text x="360" y="100" text-anchor="middle" fill="#02222b" font-size="15" font-weight="800">Proxy rule (automatic)</text>
+  <text x="360" y="124" text-anchor="middle" fill="#1f6b55" font-size="13" font-family="'JetBrains Mono', monospace">match: ^User-Agent.*$</text>
+  <text x="360" y="146" text-anchor="middle" fill="#1f6b55" font-size="11.5" font-family="'JetBrains Mono', monospace">replace: HackTheBox Agent 1.0</text>
+
+  <rect x="550" y="86" width="140" height="70" rx="12" fill="#0b3a2e" stroke="#39f29a" stroke-width="2"/>
+  <text x="620" y="118" text-anchor="middle" fill="#39f29a" font-size="15" font-weight="700">Web server</text>
+  <text x="620" y="138" text-anchor="middle" fill="#8fb0b8" font-size="12">sees the new UA</text>
+
+  <line x1="174" y1="121" x2="246" y2="121" stroke="#8fb0b8" stroke-width="3" marker-end="url(#ar3)"/>
+  <line x1="474" y1="121" x2="546" y2="121" stroke="#8fb0b8" stroke-width="3" marker-end="url(#ar3)"/>
+
+  <text x="360" y="212" text-anchor="middle" fill="#e6f4f6" font-size="13" font-weight="600">No clicking Forward each time. The rule rewrites every matching message by itself.</text>
+  <g font-size="12.5">
+    <text x="60" y="250" fill="#2fd3d9" font-weight="700">Request rules</text><text x="60" y="270" fill="#8fb0b8">swap a header, strip a token, fix a value on every send</text>
+    <text x="400" y="250" fill="#39f29a" font-weight="700">Response rules</text><text x="400" y="270" fill="#8fb0b8">unlock a field or button on every page load</text>
+  </g>
+</svg>

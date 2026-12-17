@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tides' Season</title>
+<meta name="description" content="Tides' Season — a journey log: NTU Computer Science, AI security, training and discipline — written as I go.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@700&family=JetBrains+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+<link rel="icon" type="image/webp" href="/tides.webp">
+<link rel="apple-touch-icon" href="/tides.webp">
+<style>
+.pager{display:flex;gap:6px;justify-content:center;align-items:center;flex-wrap:wrap;margin:30px 0 4px}
+.pager button{min-width:38px;height:38px;padding:0 11px;border-radius:9px;border:1px solid #14394a;background:#06202c;color:#cfe8ec;font:600 14px Inter,sans-serif;cursor:pointer;transition:border-color .15s,background .15s}
+.pager button:hover:not(:disabled):not([aria-current]){border-color:#2fd3d9;color:#eafcff}
+.pager button[aria-current="page"]{background:#2fd3d9;color:#02131a;border-color:#2fd3d9;cursor:default}
+.pager button:disabled{opacity:.38;cursor:default}
+.pager .gap{min-width:22px;color:#5c7e86;text-align:center;user-select:none}
+.pager-info{text-align:center;color:#7fa3ab;font:400 13px Inter,sans-serif;margin:2px 0 10px}
+</style>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="/">
+    <img src="/tides.webp" alt="" width="34" height="34" style="border-radius:50%">
+    Tides' Season
+  </a>
+  <nav><a href="/#posts">Posts</a><a href="/post?slug=about">About</a></nav>
+</div></header>
+
+<section class="hero">
+  <div class="wrap">
+    <img src="/tides.webp" alt="Tides emblem" width="96" height="96" style="display:block;border-radius:50%;margin-bottom:20px;box-shadow:0 0 40px rgba(57,242,154,.25)">
+    <span class="pill"><i></i>Day <b id="dayNum">1</b> of the journey</span>
+    <h1>Formless like water. Relentless like the tide.</h1>
+    <p>An NTU Computer Science student's log of learning AI security, building discipline and getting a little better every day.</p>
+  </div>
+  <svg class="wave" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 50 C180 10 360 10 540 45 C720 80 900 80 1080 45 C1260 10 1350 20 1440 40 L1440 90 L0 90 Z" fill="#03131c"/><path d="M0 50 C180 10 360 10 540 45 C720 80 900 80 1080 45 C1260 10 1350 20 1440 40" fill="none" stroke="#2fd3d9" stroke-width="2" opacity=".6"/></svg>
+</section>
+
+<main class="wrap" id="posts">
+  <h2 style="font:700 26px 'Space Grotesk',sans-serif;margin:8px 0 4px">Latest posts</h2>
+  <div class="tags" id="tags" role="group" aria-label="Filter by topic"></div>
+  <ul class="posts" id="list"><li class="empty">Loading posts…</li></ul>
+  <nav class="pager" id="pager" aria-label="Posts pagination"></nav>
+  <p class="pager-info" id="pagerInfo"></p>
+</main>
+
+<footer class="site-foot"><div class="wrap">© <span id="yr">2026</span> Tides' Season · Written one tide at a time.</div></footer>
+
+<script>
+{
+const START = new Date(2026, 11, 1); // journey Day 1 = 1 Dec 2026
+const PAGE_SIZE = 8;                 // posts shown per page
+const MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt = d => { const [y,m,dd] = d.split('-').map(Number); return dd + ' ' + MON[m-1] + ' ' + y; };
+const now = new Date();
+const day = Math.max(1, Math.floor((new Date(now.getFullYear(), now.getMonth(), now.getDate()) - START) / 864e5) + 1);
+document.getElementById('dayNum').textContent = day;
+document.getElementById('yr').textContent = now.getFullYear();
+
+let posts = [], active = 'All', page = 1;
+
+// --- read filter + page from the URL hash (e.g. #t=Linux&p=2) so pages are shareable + back-button works
+function readHash() {
+  const h = new URLSearchParams(location.hash.slice(1));
+  active = h.get('t') || 'All';
+  page = Math.max(1, parseInt(h.get('p'), 10) || 1);
+}
+function writeHash(replace) {
+  const p = new URLSearchParams();
+  if (active !== 'All') p.set('t', active);
+  if (page > 1) p.set('p', page);
+  const h = p.toString();
+  const url = location.pathname + location.search + (h ? '#' + h : '#');
+  history[replace ? 'replaceState' : 'pushState'](null, '', url);
+}
+
+const filtered = () => posts.filter(p => active === 'All' || (p.tags || []).includes(active));
+
+// build a compact page-number list with ellipsis: 1 … 4 5 6 … 20
+function pageList(cur, total) {
+  if (total <= 7) return Array.from({length: total}, (_, i) => i + 1);
+  const out = [1];
+  if (cur > 3) out.push('…');
+  for (let i = Math.max(2, cur - 1); i <= Math.min(total - 1, cur + 1); i++) out.push(i);
+  if (cur < total - 2) out.push('…');
+  out.push(total);
+  return out;
+}
+
+function renderTags() {
+  const tags = ['All', ...new Set(posts.flatMap(p => p.tags || []))];
+  document.getElementById('tags').innerHTML = tags.map(t =>
+    '<button class="tag" data-t="' + esc(t) + '" aria-pressed="' + (t === active) + '">' + esc(t) + '</button>').join('');
+}
+
+function render() {
+  renderTags();
+  const shown = filtered();
+  const pages = Math.max(1, Math.ceil(shown.length / PAGE_SIZE));
+  if (page > pages) page = pages;                 // clamp if a filter shrank the list
+  const start = (page - 1) * PAGE_SIZE;
+  const slice = shown.slice(start, start + PAGE_SIZE);
+
+  document.getElementById('list').innerHTML = slice.length ? slice.map(p =>
+    '<li><a href="/post?slug=' + encodeURIComponent(p.slug) + '"><time datetime="' + esc(p.date) + '">' + esc(fmt(p.date)) + '</time><div><h3>' + esc(p.title) + '</h3><p>' + esc(p.summary) + '</p>' +
+    (p.tags && p.tags.length ? '<div class="t">' + p.tags.map(esc).join(' · ') + '</div>' : '') + '</div></a></li>').join('')
+    : '<li class="empty">No posts here yet.</li>';
+
+  // pagination controls (hidden when everything fits on one page)
+  const pager = document.getElementById('pager');
+  if (pages <= 1) {
+    pager.innerHTML = '';
+    document.getElementById('pagerInfo').textContent = '';
+  } else {
+    let html = '<button data-p="' + (page - 1) + '"' + (page === 1 ? ' disabled' : '') + ' aria-label="Previous page">‹ Prev</button>';
+    html += pageList(page, pages).map(n =>
+      n === '…' ? '<span class="gap">…</span>'
+                : '<button data-p="' + n + '"' + (n === page ? ' aria-current="page"' : '') + '>' + n + '</button>').join('');
+    html += '<button data-p="' + (page + 1) + '"' + (page === pages ? ' disabled' : '') + ' aria-label="Next page">Next ›</button>';
+    pager.innerHTML = html;
+    document.getElementById('pagerInfo').textContent =
+      'Showing ' + (start + 1) + '–' + (start + slice.length) + ' of ' + shown.length + ' posts · page ' + page + ' of ' + pages;
+  }
+}
+
+// tag filter → reset to page 1
+document.getElementById('tags').addEventListener('click', e => {
+  const b = e.target.closest('[data-t]'); if (!b) return;
+  active = b.dataset.t; page = 1; writeHash(false); render();
+  document.getElementById('posts').scrollIntoView({ behavior: 'smooth', block: 'start' });
+});
+// page change
+document.getElementById('pager').addEventListener('click', e => {
+  const b = e.target.closest('[data-p]'); if (!b || b.disabled) return;
+  page = parseInt(b.dataset.p, 10); writeHash(false); render();
+  document.getElementById('posts').scrollIntoView({ behavior: 'smooth', block: 'start' });
+});
+// back/forward buttons
+window.addEventListener('hashchange', () => { readHash(); render(); });
+
+readHash();
+fetch('/posts/posts.json', { cache: 'no-cache' })
+  .then(r => r.json())
+  .then(list => {
+    posts = list.filter(p => !p.draft && p.slug !== 'about').sort((a, b) => b.date.localeCompare(a.date));
+    render();
+  })
+  .catch(() => { document.getElementById('list').innerHTML = '<li class="empty">Couldn’t load posts. Check posts/posts.json for a typo.</li>'; });
+}
+</script>
+</body>
+</html>

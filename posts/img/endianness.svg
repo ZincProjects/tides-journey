@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="360" viewBox="0 0 720 360" font-family="Inter, 'Segoe UI', system-ui, sans-serif">
+  <rect width="720" height="360" rx="16" fill="#021018"/>
+  <text x="360" y="40" text-anchor="middle" fill="#8fb0b8" font-size="14">Storing the 32-bit value</text>
+  <g font-family="'JetBrains Mono', Consolas, monospace" font-size="20" font-weight="700" text-anchor="middle">
+    <text x="276" y="72" fill="#e6f4f6">0x</text>
+    <rect x="292" y="52" width="44" height="30" rx="6" fill="#2fd3d9"/><text x="314" y="74" fill="#02222b">12</text>
+    <rect x="340" y="52" width="44" height="30" rx="6" fill="#1f9fa6"/><text x="362" y="74" fill="#02222b">34</text>
+    <rect x="388" y="52" width="44" height="30" rx="6" fill="#2fbf7e"/><text x="410" y="74" fill="#02222b">56</text>
+    <rect x="436" y="52" width="44" height="30" rx="6" fill="#39f29a"/><text x="458" y="74" fill="#02222b">78</text>
+  </g>
+  <text x="314" y="100" text-anchor="middle" fill="#8fb0b8" font-size="12">MSB</text>
+  <text x="458" y="100" text-anchor="middle" fill="#8fb0b8" font-size="12">LSB</text>
+
+  <!-- big endian -->
+  <rect x="40" y="120" width="300" height="220" rx="14" fill="#062433" stroke="#14394a"/>
+  <text x="190" y="150" text-anchor="middle" fill="#e6f4f6" font-size="17" font-weight="700">Big Endian</text>
+  <text x="190" y="170" text-anchor="middle" fill="#8fb0b8" font-size="12">big end (MSB) at the lowest address</text>
+  <g font-family="'JetBrains Mono', Consolas, monospace" font-size="16">
+    <text x="110" y="208" text-anchor="end" fill="#8fb0b8">N</text><rect x="122" y="188" width="96" height="30" rx="6" fill="#2fd3d9"/><text x="170" y="209" text-anchor="middle" fill="#02222b" font-weight="700">12</text>
+    <text x="110" y="244" text-anchor="end" fill="#8fb0b8">N+1</text><rect x="122" y="224" width="96" height="30" rx="6" fill="#1f9fa6"/><text x="170" y="245" text-anchor="middle" fill="#02222b" font-weight="700">34</text>
+    <text x="110" y="280" text-anchor="end" fill="#8fb0b8">N+2</text><rect x="122" y="260" width="96" height="30" rx="6" fill="#2fbf7e"/><text x="170" y="281" text-anchor="middle" fill="#02222b" font-weight="700">56</text>
+    <text x="110" y="316" text-anchor="end" fill="#8fb0b8">N+3</text><rect x="122" y="296" width="96" height="30" rx="6" fill="#39f29a"/><text x="170" y="317" text-anchor="middle" fill="#02222b" font-weight="700">78</text>
+  </g>
+  <text x="234" y="262" fill="#8fb0b8" font-size="12">PowerPC,</text>
+  <text x="234" y="278" fill="#8fb0b8" font-size="12">SPARC, 68k,</text>
+  <text x="234" y="294" fill="#8fb0b8" font-size="12">network order</text>
+
+  <!-- little endian -->
+  <rect x="380" y="120" width="300" height="220" rx="14" fill="#062433" stroke="#14394a"/>
+  <text x="530" y="150" text-anchor="middle" fill="#e6f4f6" font-size="17" font-weight="700">Little Endian</text>
+  <text x="530" y="170" text-anchor="middle" fill="#8fb0b8" font-size="12">little end (LSB) at the lowest address</text>
+  <g font-family="'JetBrains Mono', Consolas, monospace" font-size="16">
+    <text x="450" y="208" text-anchor="end" fill="#8fb0b8">N</text><rect x="462" y="188" width="96" height="30" rx="6" fill="#39f29a"/><text x="510" y="209" text-anchor="middle" fill="#02222b" font-weight="700">78</text>
+    <text x="450" y="244" text-anchor="end" fill="#8fb0b8">N+1</text><rect x="462" y="224" width="96" height="30" rx="6" fill="#2fbf7e"/><text x="510" y="245" text-anchor="middle" fill="#02222b" font-weight="700">56</text>
+    <text x="450" y="280" text-anchor="end" fill="#8fb0b8">N+2</text><rect x="462" y="260" width="96" height="30" rx="6" fill="#1f9fa6"/><text x="510" y="281" text-anchor="middle" fill="#02222b" font-weight="700">34</text>
+    <text x="450" y="316" text-anchor="end" fill="#8fb0b8">N+3</text><rect x="462" y="296" width="96" height="30" rx="6" fill="#2fd3d9"/><text x="510" y="317" text-anchor="middle" fill="#02222b" font-weight="700">12</text>
+  </g>
+  <text x="574" y="262" fill="#8fb0b8" font-size="12">Intel x86,</text>
+  <text x="574" y="278" fill="#8fb0b8" font-size="12">most ARM</text>
+  <text x="574" y="294" fill="#8fb0b8" font-size="12">today</text>
+</svg>

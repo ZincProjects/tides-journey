@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tides' Season</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@700&family=JetBrains+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+<link rel="icon" type="image/webp" href="/tides.webp">
+<link rel="apple-touch-icon" href="/tides.webp">
+<script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/dompurify@3.1.6/dist/purify.min.js"></script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="/">
+    <img src="/tides.webp" alt="" width="34" height="34" style="border-radius:50%">
+    Tides' Season
+  </a>
+  <nav><a href="/#posts">Posts</a><a href="/post?slug=about">About</a></nav>
+</div></header>
+
+<main class="wrap">
+  <article>
+    <header>
+      <div class="meta" id="meta"></div>
+      <h1 id="title">Loading…</h1>
+    </header>
+    <div class="prose" id="body"></div>
+    <a class="back" href="/#posts">← All posts</a>
+  </article>
+</main>
+
+<footer class="site-foot"><div class="wrap">© <span id="yr">2026</span> Tides' Season · Written one tide at a time.</div></footer>
+
+<script>
+{
+const MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const fmt = d => { const [y,m,dd] = d.split('-').map(Number); return dd + ' ' + MON[m-1] + ' ' + y; };
+document.getElementById('yr').textContent = new Date().getFullYear();
+const slug = new URLSearchParams(location.search).get('slug') || '';
+const fail = msg => { document.getElementById('title').textContent = 'Post not found'; document.getElementById('body').textContent = msg; };
+
+if (!/^[a-z0-9-]+$/.test(slug)) fail('That link doesn’t point to a post.');
+else Promise.all([
+  fetch('/posts/posts.json', { cache: 'no-cache' }).then(r => r.json()),
+  fetch('/posts/' + slug + '.md', { cache: 'no-cache' }).then(r => { if (!r.ok) throw 0; return r.text(); })
+]).then(([list, md]) => {
+  const p = list.find(x => x.slug === slug) || { title: slug, date: '', tags: [] };
+  document.title = p.title + ' — Tides\' Season';
+  document.getElementById('title').textContent = p.title;
+  document.getElementById('meta').textContent = [p.date ? fmt(p.date) : '', ...(p.tags || [])].filter(Boolean).join(' · ');
+  const html = window.marked && window.DOMPurify ? DOMPurify.sanitize(marked.parse(md)) : null;
+  if (html !== null) document.getElementById('body').innerHTML = html;
+  else { const pre = document.createElement('pre'); pre.textContent = md; document.getElementById('body').appendChild(pre); }
+}).catch(() => fail('This post doesn’t exist (yet). Check the slug in posts/posts.json matches the .md file name.'));
+}
+</script>
+</body>
+</html>

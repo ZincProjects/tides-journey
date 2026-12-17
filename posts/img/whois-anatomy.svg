@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="380" viewBox="0 0 720 380" font-family="Inter, 'Segoe UI', system-ui, sans-serif">
+  <defs>
+    <marker id="arW" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#8fb0b8"/></marker>
+  </defs>
+  <rect width="720" height="380" rx="16" fill="#021018"/>
+  <text x="360" y="32" text-anchor="middle" fill="#e6f4f6" font-size="17" font-weight="700">What a WHOIS record gives a tester</text>
+  <text x="360" y="52" text-anchor="middle" fill="#8ff0c4" font-size="11.5">passive · very low detection — you query a registrar DB, not the target</text>
+
+  <!-- central record -->
+  <rect x="270" y="72" width="180" height="150" rx="11" fill="#06202c" stroke="#2fd3d9" stroke-width="1.8"/>
+  <text x="360" y="94" text-anchor="middle" fill="#2fd3d9" font-size="12.5" font-weight="800">whois &lt;domain&gt;</text>
+  <g fill="#8fb0b8" font-size="10.5" font-family="'JetBrains Mono', monospace">
+    <text x="286" y="116">Domain Name</text>
+    <text x="286" y="132">Registrar</text>
+    <text x="286" y="148">Registrant contact</text>
+    <text x="286" y="164">Admin contact</text>
+    <text x="286" y="180">Technical contact</text>
+    <text x="286" y="196">Creation / Expiry</text>
+    <text x="286" y="212">Name servers</text>
+  </g>
+
+  <!-- three outcome cards -->
+  <rect x="24" y="250" width="214" height="104" rx="11" fill="#2a1414" stroke="#ff8a7a" stroke-width="1.4"/>
+  <text x="131" y="272" text-anchor="middle" fill="#ff8a7a" font-size="12.5" font-weight="800">Key personnel</text>
+  <text x="131" y="292" text-anchor="middle" fill="#e6f4f6" font-size="10.5">names, emails, phones</text>
+  <text x="131" y="310" text-anchor="middle" fill="#8fb0b8" font-size="10.5">→ social engineering</text>
+  <text x="131" y="326" text-anchor="middle" fill="#8fb0b8" font-size="10.5">→ phishing target lists</text>
+
+  <rect x="253" y="250" width="214" height="104" rx="11" fill="#06202c" stroke="#2fd3d9" stroke-width="1.4"/>
+  <text x="360" y="272" text-anchor="middle" fill="#2fd3d9" font-size="12.5" font-weight="800">Network infra</text>
+  <text x="360" y="292" text-anchor="middle" fill="#e6f4f6" font-size="10.5">name servers, IPs</text>
+  <text x="360" y="310" text-anchor="middle" fill="#8fb0b8" font-size="10.5">→ entry points</text>
+  <text x="360" y="326" text-anchor="middle" fill="#8fb0b8" font-size="10.5">→ misconfigurations</text>
+
+  <rect x="482" y="250" width="214" height="104" rx="11" fill="#06202c" stroke="#9f7bea" stroke-width="1.4"/>
+  <text x="589" y="272" text-anchor="middle" fill="#b79cf0" font-size="12.5" font-weight="800">History</text>
+  <text x="589" y="292" text-anchor="middle" fill="#e6f4f6" font-size="10.5">dates + past records</text>
+  <text x="589" y="310" text-anchor="middle" fill="#8fb0b8" font-size="10.5">→ ownership changes</text>
+  <text x="589" y="326" text-anchor="middle" fill="#8fb0b8" font-size="10.5">(e.g. WhoisFreaks)</text>
+
+  <line x1="320" y1="222" x2="150" y2="248" stroke="#8fb0b8" stroke-width="2" marker-end="url(#arW)"/>
+  <line x1="360" y1="222" x2="360" y2="248" stroke="#8fb0b8" stroke-width="2" marker-end="url(#arW)"/>
+  <line x1="400" y1="222" x2="570" y2="248" stroke="#8fb0b8" stroke-width="2" marker-end="url(#arW)"/>
+
+  <rect x="470" y="86" width="226" height="118" rx="10" fill="#07251a" stroke="#1f4a38" stroke-width="1.2"/>
+  <text x="583" y="108" text-anchor="middle" fill="#39f29a" font-size="11.5" font-weight="700">Reality check</text>
+  <text x="583" y="128" text-anchor="middle" fill="#8fb0b8" font-size="10.3">since GDPR, contact fields</text>
+  <text x="583" y="144" text-anchor="middle" fill="#8fb0b8" font-size="10.3">are often REDACTED</text>
+  <text x="583" y="160" text-anchor="middle" fill="#8fb0b8" font-size="10.3">FOR PRIVACY — but the</text>
+  <text x="583" y="176" text-anchor="middle" fill="#8fb0b8" font-size="10.3">technical fields (NS, dates,</text>
+  <text x="583" y="192" text-anchor="middle" fill="#8fb0b8" font-size="10.3">registrar) still come through</text>
+</svg>

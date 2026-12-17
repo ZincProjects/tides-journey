@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="360" viewBox="0 0 720 360" font-family="Inter, 'Segoe UI', system-ui, sans-serif">
+  <rect width="720" height="360" rx="16" fill="#021018"/>
+  <text x="360" y="32" text-anchor="middle" fill="#e6f4f6" font-size="17" font-weight="700">Reading a WHOIS record as a threat signal</text>
+  <text x="360" y="52" text-anchor="middle" fill="#8fb0b8" font-size="11.5">no single field decides it — the stack of them does</text>
+
+  <rect x="24" y="70" width="320" height="262" rx="13" fill="#0b2a1e" stroke="#39f29a" stroke-width="1.6"/>
+  <text x="184" y="96" text-anchor="middle" fill="#39f29a" font-size="14" font-weight="800">Looks legitimate</text>
+  <g font-size="12">
+    <text x="44" y="128" fill="#8fb0b8" font-family="'JetBrains Mono', monospace">Creation Date</text>
+    <text x="330" y="128" text-anchor="end" fill="#e6f4f6">1997 · old</text>
+    <line x1="44" y1="140" x2="324" y2="140" stroke="#123" stroke-width="1"/>
+    <text x="44" y="162" fill="#8fb0b8" font-family="'JetBrains Mono', monospace">Registrant</text>
+    <text x="330" y="162" text-anchor="end" fill="#e6f4f6">named real org</text>
+    <line x1="44" y1="174" x2="324" y2="174" stroke="#123" stroke-width="1"/>
+    <text x="44" y="196" fill="#8fb0b8" font-family="'JetBrains Mono', monospace">Status</text>
+    <text x="330" y="196" text-anchor="end" fill="#e6f4f6">*Prohibited locks</text>
+    <line x1="44" y1="208" x2="324" y2="208" stroke="#123" stroke-width="1"/>
+    <text x="44" y="230" fill="#8fb0b8" font-family="'JetBrains Mono', monospace">Name servers</text>
+    <text x="330" y="230" text-anchor="end" fill="#e6f4f6">self-hosted</text>
+  </g>
+  <rect x="44" y="256" width="280" height="58" rx="9" fill="#0e3626"/>
+  <text x="184" y="279" text-anchor="middle" fill="#39f29a" font-size="12.5" font-weight="700">✓ established &amp; locked down</text>
+  <text x="184" y="299" text-anchor="middle" fill="#8ff0c4" font-size="11">longevity is a trust signal</text>
+
+  <rect x="376" y="70" width="320" height="262" rx="13" fill="#2a1414" stroke="#ff8a7a" stroke-width="1.6"/>
+  <text x="536" y="96" text-anchor="middle" fill="#ff8a7a" font-size="14" font-weight="800">Looks suspicious</text>
+  <g font-size="12">
+    <text x="396" y="128" fill="#8fb0b8" font-family="'JetBrains Mono', monospace">Creation Date</text>
+    <text x="682" y="128" text-anchor="end" fill="#ffd0c8">days ago</text>
+    <line x1="396" y1="140" x2="676" y2="140" stroke="#321" stroke-width="1"/>
+    <text x="396" y="162" fill="#8fb0b8" font-family="'JetBrains Mono', monospace">Registrant</text>
+    <text x="682" y="162" text-anchor="end" fill="#ffd0c8">hidden / free email</text>
+    <line x1="396" y1="174" x2="676" y2="174" stroke="#321" stroke-width="1"/>
+    <text x="396" y="196" fill="#8fb0b8" font-family="'JetBrains Mono', monospace">Status</text>
+    <text x="682" y="196" text-anchor="end" fill="#ffd0c8">no locks</text>
+    <line x1="396" y1="208" x2="676" y2="208" stroke="#321" stroke-width="1"/>
+    <text x="396" y="230" fill="#8fb0b8" font-family="'JetBrains Mono', monospace">Name servers</text>
+    <text x="682" y="230" text-anchor="end" fill="#ffd0c8">bulletproof host</text>
+  </g>
+  <rect x="396" y="256" width="280" height="58" rx="9" fill="#3a1c1c"/>
+  <text x="536" y="279" text-anchor="middle" fill="#ff8a7a" font-size="12.5" font-weight="700">✕ brand-new &amp; anonymous</text>
+  <text x="536" y="299" text-anchor="middle" fill="#ffd0c8" font-size="11">the classic phishing / C2 profile</text>
+
+  <text x="360" y="350" text-anchor="middle" fill="#2fd3d9" font-size="11.5" font-weight="700">One record is a data point. The pattern across fields — and across domains — is the intelligence.</text>
+</svg>

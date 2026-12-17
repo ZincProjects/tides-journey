@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="380" viewBox="0 0 720 380" font-family="Inter, 'Segoe UI', system-ui, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#8fb0b8"/></marker>
+  </defs>
+  <rect width="720" height="380" rx="16" fill="#021018"/>
+  <!-- panels -->
+  <rect x="16" y="16" width="336" height="348" rx="14" fill="#062433" stroke="#14394a"/>
+  <rect x="368" y="16" width="336" height="348" rx="14" fill="#062433" stroke="#14394a"/>
+  <text x="184" y="50" text-anchor="middle" fill="#e6f4f6" font-size="18" font-weight="700" letter-spacing="1.5">HARVARD</text>
+  <text x="184" y="72" text-anchor="middle" fill="#8fb0b8" font-size="13">two memories, two buses</text>
+  <text x="536" y="50" text-anchor="middle" fill="#e6f4f6" font-size="18" font-weight="700" letter-spacing="1.5">VON NEUMANN</text>
+  <text x="536" y="72" text-anchor="middle" fill="#8fb0b8" font-size="13">one memory, one bus</text>
+
+  <!-- Harvard memories -->
+  <rect x="36" y="96" width="136" height="72" rx="10" fill="#0a3a45" stroke="#2fd3d9" stroke-width="2"/>
+  <text x="104" y="128" text-anchor="middle" fill="#2fd3d9" font-size="16" font-weight="700">Code memory</text>
+  <text x="104" y="150" text-anchor="middle" fill="#8fb0b8" font-size="13">instructions</text>
+  <rect x="196" y="96" width="136" height="72" rx="10" fill="#0b3a2e" stroke="#39f29a" stroke-width="2"/>
+  <text x="264" y="128" text-anchor="middle" fill="#39f29a" font-size="16" font-weight="700">Data memory</text>
+  <text x="264" y="150" text-anchor="middle" fill="#8fb0b8" font-size="13">variables</text>
+  <!-- Harvard buses -->
+  <path d="M104 170 V218 Q104 236 124 236 H150 V266" fill="none" stroke="#2fd3d9" stroke-width="4" stroke-linecap="round"/>
+  <path d="M264 170 V218 Q264 236 244 236 H218 V266" fill="none" stroke="#39f29a" stroke-width="4" stroke-linecap="round"/>
+  <text x="60" y="210" fill="#2fd3d9" font-size="13" font-weight="600">bus 1</text>
+  <text x="272" y="210" fill="#39f29a" font-size="13" font-weight="600">bus 2</text>
+  <!-- Harvard CPU -->
+  <rect x="124" y="268" width="120" height="56" rx="10" fill="#e6fbff"/>
+  <text x="184" y="302" text-anchor="middle" fill="#02222b" font-size="18" font-weight="800">CPU</text>
+  <text x="184" y="348" text-anchor="middle" fill="#8fb0b8" font-size="13">fetch code + data <tspan fill="#e6f4f6" font-weight="700">at the same time</tspan></text>
+
+  <!-- VN memory -->
+  <rect x="396" y="96" width="280" height="72" rx="10" fill="#0a3a45" stroke="url(#g)" stroke-width="2"/>
+  <linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#2fd3d9"/><stop offset="1" stop-color="#39f29a"/></linearGradient>
+  <text x="536" y="128" text-anchor="middle" fill="#e6f4f6" font-size="16" font-weight="700">Shared memory</text>
+  <text x="536" y="150" text-anchor="middle" font-size="13"><tspan fill="#2fd3d9">code</tspan><tspan fill="#8fb0b8"> AND </tspan><tspan fill="#39f29a">data</tspan></text>
+  <!-- VN bus -->
+  <path d="M536 170 V266" fill="none" stroke="url(#g2)" stroke-width="4" stroke-linecap="round"/>
+  <linearGradient id="g2" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="170" y2="266"><stop offset="0" stop-color="#2fd3d9"/><stop offset="1" stop-color="#39f29a"/></linearGradient>
+  <text x="550" y="222" fill="#e6f4f6" font-size="13" font-weight="600">one shared bus</text>
+  <text x="550" y="240" fill="#8fb0b8" font-size="12">(the bottleneck)</text>
+  <!-- VN CPU -->
+  <rect x="476" y="268" width="120" height="56" rx="10" fill="#e6fbff"/>
+  <text x="536" y="302" text-anchor="middle" fill="#02222b" font-size="18" font-weight="800">CPU</text>
+  <text x="536" y="348" text-anchor="middle" fill="#8fb0b8" font-size="13">code and data <tspan fill="#e6f4f6" font-weight="700">take turns</tspan></text>
+</svg>

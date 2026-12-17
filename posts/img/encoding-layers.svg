@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="360" viewBox="0 0 720 360" font-family="Inter, 'Segoe UI', system-ui, sans-serif">
+  <defs>
+    <marker id="arE" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#8fb0b8"/></marker>
+  </defs>
+  <rect width="720" height="360" rx="16" fill="#021018"/>
+  <text x="360" y="36" text-anchor="middle" fill="#e6f4f6" font-size="17" font-weight="700">Decoding is peeling one layer at a time</text>
+
+  <!-- nested layers -->
+  <rect x="150" y="66" width="420" height="150" rx="12" fill="#06202c" stroke="#2fd3d9" stroke-width="2"/>
+  <text x="360" y="86" text-anchor="middle" fill="#2fd3d9" font-size="12.5" font-weight="700">outer: URL-encoded  ( %xx )</text>
+  <rect x="200" y="98" width="320" height="104" rx="10" fill="#082a33" stroke="#5fb0c4" stroke-width="1.6"/>
+  <text x="360" y="118" text-anchor="middle" fill="#9fe3ea" font-size="12.5" font-weight="700">Base64  ( ends in = , A–Z a–z 0–9 + / )</text>
+  <rect x="250" y="130" width="220" height="58" rx="9" fill="#0a3a2e" stroke="#39f29a" stroke-width="1.6"/>
+  <text x="360" y="153" text-anchor="middle" fill="#39f29a" font-size="12.5" font-weight="700">Base64 again…</text>
+  <text x="360" y="173" text-anchor="middle" fill="#e6f4f6" font-size="13" font-weight="800">plaintext</text>
+
+  <!-- decode arrow -->
+  <line x1="90" y1="140" x2="146" y2="140" stroke="#8fb0b8" stroke-width="2.5" marker-end="url(#arE)"/>
+  <text x="70" y="128" text-anchor="middle" fill="#8fb0b8" font-size="12">decode</text>
+  <text x="70" y="158" text-anchor="middle" fill="#8fb0b8" font-size="12">each pass</text>
+
+  <!-- recognition key -->
+  <text x="360" y="252" text-anchor="middle" fill="#e6f4f6" font-size="13" font-weight="600">Recognise the layer, then decode it — repeat until it reads like text:</text>
+  <g font-size="12.5">
+    <text x="60" y="284" fill="#2fd3d9" font-weight="700">%xx</text><text x="110" y="284" fill="#8fb0b8">URL-encoding (e.g. %20 = space)</text>
+    <text x="60" y="308" fill="#9fe3ea" font-weight="700">= / ==</text><text x="130" y="308" fill="#8fb0b8">trailing padding → Base64</text>
+    <text x="400" y="284" fill="#39f29a" font-weight="700">0-9 a-f only</text><text x="520" y="284" fill="#8fb0b8">likely hex</text>
+    <text x="400" y="308" fill="#f5c76b" font-weight="700">Smart decode</text><text x="520" y="308" fill="#8fb0b8">Burp guesses the layer</text>
+  </g>
+  <text x="360" y="340" text-anchor="middle" fill="#8fb0b8" font-size="12">Encoding is not encryption — no key, so anyone can peel it back.</text>
+</svg>

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="300" viewBox="0 0 720 300" font-family="Inter, 'Segoe UI', system-ui, sans-serif">
+  <defs>
+    <marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#8fb0b8"/></marker>
+  </defs>
+  <rect width="720" height="300" rx="16" fill="#021018"/>
+  <text x="360" y="36" text-anchor="middle" fill="#e6f4f6" font-size="17" font-weight="700">Request vs response interception</text>
+
+  <rect x="30" y="92" width="150" height="80" rx="12" fill="#0a3a45" stroke="#2fd3d9" stroke-width="2"/>
+  <text x="105" y="128" text-anchor="middle" fill="#2fd3d9" font-size="16" font-weight="700">Browser</text>
+  <text x="105" y="150" text-anchor="middle" fill="#8fb0b8" font-size="12">renders the page</text>
+
+  <rect x="285" y="80" width="150" height="104" rx="12" fill="#e6fbff"/>
+  <text x="360" y="116" text-anchor="middle" fill="#02222b" font-size="16" font-weight="800">Burp / ZAP</text>
+  <text x="360" y="140" text-anchor="middle" fill="#2a4a55" font-size="12">edit on the way out</text>
+  <text x="360" y="160" text-anchor="middle" fill="#2a4a55" font-size="12">AND on the way back</text>
+
+  <rect x="540" y="92" width="150" height="80" rx="12" fill="#0b3a2e" stroke="#39f29a" stroke-width="2"/>
+  <text x="615" y="128" text-anchor="middle" fill="#39f29a" font-size="16" font-weight="700">Web server</text>
+  <text x="615" y="150" text-anchor="middle" fill="#8fb0b8" font-size="12">sends HTML back</text>
+
+  <!-- request arrow (top) -->
+  <line x1="184" y1="110" x2="281" y2="110" stroke="#2fd3d9" stroke-width="3" marker-end="url(#ar2)"/>
+  <line x1="439" y1="110" x2="536" y2="110" stroke="#2fd3d9" stroke-width="3" marker-end="url(#ar2)"/>
+  <text x="360" y="72" text-anchor="middle" fill="#2fd3d9" font-size="12" font-weight="600">① request — edit the data you send</text>
+
+  <!-- response arrow (bottom) -->
+  <line x1="536" y1="154" x2="439" y2="154" stroke="#39f29a" stroke-width="3" marker-end="url(#ar2)"/>
+  <line x1="281" y1="154" x2="184" y2="154" stroke="#39f29a" stroke-width="3" marker-end="url(#ar2)"/>
+  <text x="360" y="208" text-anchor="middle" fill="#39f29a" font-size="12" font-weight="600">② response — edit the page before the browser sees it</text>
+
+  <text x="360" y="252" text-anchor="middle" fill="#e6f4f6" font-size="13" font-weight="600">Response interception changes the HTML the browser receives:</text>
+  <text x="360" y="274" text-anchor="middle" fill="#8fb0b8" font-size="13">re-enable a disabled button, reveal a hidden field, loosen an input limit.</text>
+</svg>

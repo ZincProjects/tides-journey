@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="340" viewBox="0 0 720 340" font-family="Inter, 'Segoe UI', system-ui, sans-serif">
+  <defs>
+    <marker id="arL" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#8fb0b8"/></marker>
+  </defs>
+  <rect width="720" height="340" rx="16" fill="#021018"/>
+  <text x="360" y="36" text-anchor="middle" fill="#e6f4f6" font-size="17" font-weight="700">Intercept once, then live in Repeater</text>
+
+  <!-- left: intercept path -->
+  <rect x="34" y="62" width="300" height="60" rx="12" fill="#062433" stroke="#14394a"/>
+  <text x="184" y="88" text-anchor="middle" fill="#8fb0b8" font-size="13">Catch one request in the proxy…</text>
+  <text x="184" y="108" text-anchor="middle" fill="#e6f4f6" font-size="13" font-weight="700">HTTP history / intercept → "Send to Repeater"</text>
+  <line x1="184" y1="122" x2="184" y2="150" stroke="#8fb0b8" stroke-width="2.5" marker-end="url(#arL)"/>
+
+  <!-- the loop -->
+  <rect x="60" y="152" width="250" height="150" rx="14" fill="#0a3a45" stroke="#2fd3d9" stroke-width="2"/>
+  <text x="185" y="178" text-anchor="middle" fill="#2fd3d9" font-size="15" font-weight="800">Repeater loop</text>
+  <text x="185" y="205" text-anchor="middle" fill="#e6f4f6" font-size="13">1 · edit the request</text>
+  <text x="185" y="228" text-anchor="middle" fill="#e6f4f6" font-size="13">2 · Send  (Ctrl+Space)</text>
+  <text x="185" y="251" text-anchor="middle" fill="#e6f4f6" font-size="13">3 · read the response</text>
+  <text x="185" y="274" text-anchor="middle" fill="#e6f4f6" font-size="13">4 · tweak and Send again</text>
+  <text x="185" y="295" text-anchor="middle" fill="#8fb0b8" font-size="12">no re-intercepting between tries</text>
+
+  <!-- circular arrow hint -->
+  <path d="M322 230 q40 0 40 -35 q0 -35 -40 -35" fill="none" stroke="#2fd3d9" stroke-width="2.5" marker-end="url(#arL)"/>
+
+  <!-- right: contrast -->
+  <rect x="396" y="152" width="290" height="150" rx="14" fill="#062433" stroke="#14394a"/>
+  <text x="541" y="178" text-anchor="middle" fill="#8fb0b8" font-size="14" font-weight="700">The slow way (sections 4–5)</text>
+  <text x="541" y="204" text-anchor="middle" fill="#8fb0b8" font-size="12.5">intercept → edit → forward → check browser</text>
+  <text x="541" y="224" text-anchor="middle" fill="#8fb0b8" font-size="12.5">…then do it all again for the next try</text>
+  <text x="541" y="258" text-anchor="middle" fill="#ff8a7a" font-size="13" font-weight="700">5–6 steps per attempt</text>
+  <text x="541" y="282" text-anchor="middle" fill="#39f29a" font-size="13" font-weight="700">Repeater: 2 (edit, Send)</text>
+
+  <text x="360" y="326" text-anchor="middle" fill="#8fb0b8" font-size="12">Same request, many quick variations — the response shows up right beside it.</text>
+</svg>
