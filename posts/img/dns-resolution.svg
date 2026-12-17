@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="430" viewBox="0 0 720 430" font-family="Inter, 'Segoe UI', system-ui, sans-serif">
+  <defs>
+    <marker id="aq" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#2fd3d9"/></marker>
+    <marker id="aa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#39f29a"/></marker>
+  </defs>
+  <rect width="720" height="430" rx="16" fill="#021018"/>
+  <text x="360" y="32" text-anchor="middle" fill="#e6f4f6" font-size="17" font-weight="700">How a DNS lookup turns a name into an IP</text>
+  <text x="360" y="52" text-anchor="middle" fill="#8fb0b8" font-size="11.5">www.example.com  →  192.0.2.1  — the internet's GPS</text>
+
+  <!-- five nodes -->
+  <!-- 1 computer -->
+  <rect x="24" y="96" width="118" height="74" rx="11" fill="#06202c" stroke="#2fd3d9" stroke-width="1.6"/>
+  <text x="83" y="124" text-anchor="middle" fill="#2fd3d9" font-size="12.5" font-weight="800">Your computer</text>
+  <text x="83" y="143" text-anchor="middle" fill="#8fb0b8" font-size="10">checks its own</text>
+  <text x="83" y="157" text-anchor="middle" fill="#8fb0b8" font-size="10">cache first</text>
+
+  <!-- 2 resolver -->
+  <rect x="162" y="96" width="118" height="74" rx="11" fill="#06202c" stroke="#2fd3d9" stroke-width="1.6"/>
+  <text x="221" y="124" text-anchor="middle" fill="#2fd3d9" font-size="12.5" font-weight="800">DNS resolver</text>
+  <text x="221" y="143" text-anchor="middle" fill="#8fb0b8" font-size="10">ISP / 8.8.8.8</text>
+  <text x="221" y="157" text-anchor="middle" fill="#8fb0b8" font-size="10">recursive, caches</text>
+
+  <!-- 3 root -->
+  <rect x="300" y="96" width="118" height="74" rx="11" fill="#07251a" stroke="#39f29a" stroke-width="1.6"/>
+  <text x="359" y="124" text-anchor="middle" fill="#39f29a" font-size="12.5" font-weight="800">Root NS</text>
+  <text x="359" y="143" text-anchor="middle" fill="#8fb0b8" font-size="10">13 worldwide</text>
+  <text x="359" y="157" text-anchor="middle" fill="#8fb0b8" font-size="10">points to TLD</text>
+
+  <!-- 4 tld -->
+  <rect x="438" y="96" width="118" height="74" rx="11" fill="#07251a" stroke="#39f29a" stroke-width="1.6"/>
+  <text x="497" y="124" text-anchor="middle" fill="#39f29a" font-size="12.5" font-weight="800">TLD NS (.com)</text>
+  <text x="497" y="143" text-anchor="middle" fill="#8fb0b8" font-size="10">knows who runs</text>
+  <text x="497" y="157" text-anchor="middle" fill="#8fb0b8" font-size="10">example.com</text>
+
+  <!-- 5 authoritative -->
+  <rect x="576" y="96" width="118" height="74" rx="11" fill="#2a1e3a" stroke="#9f7bea" stroke-width="1.6"/>
+  <text x="635" y="124" text-anchor="middle" fill="#b79cf0" font-size="12.5" font-weight="800">Authoritative</text>
+  <text x="635" y="143" text-anchor="middle" fill="#8fb0b8" font-size="10">holds the real</text>
+  <text x="635" y="157" text-anchor="middle" fill="#8fb0b8" font-size="10">A record (IP)</text>
+
+  <!-- query arrows (top, cyan->green) -->
+  <line x1="142" y1="124" x2="160" y2="124" stroke="#2fd3d9" stroke-width="2.2" marker-end="url(#aq)"/>
+  <line x1="280" y1="124" x2="298" y2="124" stroke="#39f29a" stroke-width="2.2" marker-end="url(#aq)"/>
+  <line x1="418" y1="124" x2="436" y2="124" stroke="#39f29a" stroke-width="2.2" marker-end="url(#aq)"/>
+  <line x1="556" y1="124" x2="574" y2="124" stroke="#39f29a" stroke-width="2.2" marker-end="url(#aq)"/>
+  <text x="151" y="114" text-anchor="middle" fill="#2fd3d9" font-size="9">ask</text>
+
+  <!-- query step numbers -->
+  <g fill="#8fb0b8" font-size="10" font-family="'JetBrains Mono', monospace">
+    <text x="221" y="186" text-anchor="middle">1 query</text>
+    <text x="359" y="186" text-anchor="middle">2 recurse</text>
+    <text x="497" y="186" text-anchor="middle">3 → TLD</text>
+    <text x="635" y="186" text-anchor="middle">4 → auth</text>
+  </g>
+
+  <!-- return path (bottom, green dashed) authoritative -> resolver -> computer -->
+  <path d="M635 170 L635 232 L221 232 L221 170" fill="none" stroke="#39f29a" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#aa)"/>
+  <text x="430" y="226" text-anchor="middle" fill="#39f29a" font-size="11" font-weight="700">5 · IP sent back to the resolver (which caches it)</text>
+  <path d="M221 250 L221 270 L83 270 L83 172" fill="none" stroke="#39f29a" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#aa)"/>
+  <text x="150" y="288" text-anchor="middle" fill="#8fb0b8" font-size="10">6 · resolver answers your computer</text>
+
+  <!-- connect -->
+  <rect x="300" y="300" width="330" height="40" rx="9" fill="#06202c" stroke="#14394a" stroke-width="1.2"/>
+  <text x="465" y="325" text-anchor="middle" fill="#2fd3d9" font-size="11.5" font-weight="700">7 · computer connects straight to 192.0.2.1</text>
+
+  <rect x="24" y="360" width="672" height="52" rx="10" fill="#0b2a1e" stroke="#1f4a38" stroke-width="1.1"/>
+  <text x="360" y="381" text-anchor="middle" fill="#39f29a" font-size="11.5" font-weight="700">Caching is the shortcut</text>
+  <text x="360" y="400" text-anchor="middle" fill="#8fb0b8" font-size="10.5">once anyone in the chain has the answer cached, the whole journey is skipped until the record's TTL expires</text>
+</svg>
