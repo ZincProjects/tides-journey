@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="438" viewBox="0 0 720 438" font-family="Inter, 'Segoe UI', system-ui, sans-serif">
+  <rect width="720" height="438" rx="16" fill="#021018"/>
+  <text x="360" y="30" text-anchor="middle" fill="#e6f4f6" font-size="17" font-weight="700">Reading a dig response</text>
+  <text x="360" y="49" text-anchor="middle" fill="#8fb0b8" font-size="11.5">dig google.com — four sections, every time</text>
+
+  <!-- terminal block -->
+  <rect x="150" y="64" width="552" height="264" rx="9" fill="#04151d" stroke="#14394a" stroke-width="1.2"/>
+
+  <!-- section colour bars -->
+  <rect x="150" y="76" width="4" height="40" fill="#2fd3d9"/>
+  <rect x="150" y="128" width="4" height="40" fill="#f5c76b"/>
+  <rect x="150" y="180" width="4" height="40" fill="#39f29a"/>
+  <rect x="150" y="232" width="4" height="86" fill="#9f7bea"/>
+
+  <!-- section labels (left) -->
+  <g font-size="11" font-weight="800" font-family="'JetBrains Mono', monospace">
+    <text x="138" y="100" text-anchor="end" fill="#2fd3d9">HEADER</text>
+    <text x="138" y="152" text-anchor="end" fill="#f5c76b">QUESTION</text>
+    <text x="138" y="204" text-anchor="end" fill="#39f29a">ANSWER</text>
+    <text x="138" y="278" text-anchor="end" fill="#b79cf0">FOOTER</text>
+  </g>
+
+  <!-- terminal text -->
+  <g font-family="'JetBrains Mono', monospace" font-size="11.5" fill="#cfe8ec">
+    <text x="166" y="92">;; -&gt;&gt;HEADER&lt;&lt;- opcode: QUERY, status: <tspan fill="#39f29a" font-weight="700">NOERROR</tspan>, id: 16449</text>
+    <text x="166" y="110">;; flags: <tspan fill="#2fd3d9" font-weight="700">qr rd ad</tspan>; QUERY: 1, ANSWER: 1, AUTHORITY: 0, ADD: 0</text>
+
+    <text x="166" y="144" fill="#6f99a2">;; QUESTION SECTION:</text>
+    <text x="166" y="162">;google.com.          IN    A</text>
+
+    <text x="166" y="196" fill="#6f99a2">;; ANSWER SECTION:</text>
+    <text x="166" y="214">google.com.   <tspan fill="#f5c76b" font-weight="700">0</tspan>   IN   A   <tspan fill="#39f29a" font-weight="700">142.251.47.142</tspan></text>
+
+    <text x="166" y="248" fill="#8fb0b8">;; Query time: 0 msec</text>
+    <text x="166" y="266" fill="#8fb0b8">;; SERVER: 1.1.1.1#53(1.1.1.1) (UDP)</text>
+    <text x="166" y="284" fill="#8fb0b8">;; WHEN: Fri Dec 19 22:50:11 2026</text>
+    <text x="166" y="302" fill="#8fb0b8">;; MSG SIZE  rcvd: 54</text>
+  </g>
+
+  <!-- callouts panel -->
+  <rect x="18" y="344" width="684" height="80" rx="10" fill="#06202c" stroke="#14394a" stroke-width="1.1"/>
+  <g font-size="11">
+    <circle cx="36" cy="366" r="3.5" fill="#39f29a"/>
+    <text x="48" y="370" fill="#cfe8ec"><tspan fill="#39f29a" font-weight="700" font-family="'JetBrains Mono',monospace">status: NOERROR</tspan>  →  the query succeeded (NXDOMAIN = no such name)</text>
+    <circle cx="36" cy="388" r="3.5" fill="#2fd3d9"/>
+    <text x="48" y="392" fill="#cfe8ec"><tspan fill="#2fd3d9" font-weight="700" font-family="'JetBrains Mono',monospace">flags: qr rd ad</tspan>  →  response · recursion desired · data marked authentic</text>
+    <circle cx="36" cy="410" r="3.5" fill="#f5c76b"/>
+    <text x="48" y="414" fill="#cfe8ec"><tspan fill="#f5c76b" font-weight="700" font-family="'JetBrains Mono',monospace">the 0 before IN A</tspan>  →  TTL: seconds the answer may be cached before a re-lookup</text>
+  </g>
+</svg>
