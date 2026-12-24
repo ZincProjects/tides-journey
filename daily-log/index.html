@@ -209,11 +209,8 @@ function oldHabits(d){
 function period(d){const p=basePeriod(d),h=HOL[key(d)];if(!h)return p;if(p.kind==='teach')return{kind:'break',label:'Public holiday · '+h,sub:['Light review · weakest topic this week','Catch up on any missed tutorial'],cy:30};return Object.assign({},p,{label:p.label+' · '+h})}
 function basePeriod(d){
   if(d<SEM){
-    if(d.getFullYear()===2026){const n=d.getDate();
-      if(n<=17)return{kind:'break',label:'December prep · C/C++',sub:['SC1008 C — pointers & memory','SC1008 C — write small programs (aim: 20 this week)'],cy:60};
-      if(n<=24)return{kind:'break',label:'December prep · DSA in C',sub:['SC1007 linked list / stack / queue in C','SC1007 recursion + LeetCode easy'],cy:60};
-      return{kind:'break',label:'December prep · light week',sub:['SC1006 binary, 2’s complement, intro assembly','SC2000 counting & conditional probability'],cy:30};}
-    return{kind:'break',label:'Before Week 1',sub:['SC2003 OOP basics · classes, inheritance','SC1002 search · BFS / DFS / A*  (+ set up Anki decks)'],cy:30};
+    // Pre-term: rehearse the real semester timetable so the durations + rhythm become habit before Week 1.
+    return{kind:'break',rehearse:true,label:'Pre-term · timetable rehearsal',sub:['Light review · rest day','Catch up on anything pending'],cy:60};
   }
   const i=Math.floor((d-SEM)/864e5/7);
   if(i<=6)return{kind:'teach',wk:i+1,label:'Week '+(i+1)};
@@ -307,8 +304,11 @@ function blocks(d){
   const w=d.getDay(),p=period(d);
   if(w===6)return[{s:'23:30',e:'23:59',a:mins('23:30'),b:mins('23:59'),t:'Phone out, asleep by 11:30',k:'sleep',id:'sleep',sub:''}];
   let raw;
-  if(p.kind==='teach'){raw=SEMDAY[w].filter(b=>!b[5]||b[5].includes(p.wk));}
-  else raw=breakDay(d,p);
+  const rehearse=p.rehearse&&!HOL[key(d)];   // run the real timetable pre-term, but not on public holidays
+  if(p.kind==='teach'||rehearse){
+    const mon=add(d,-((d.getDay()+6)%7)),pw=p.kind==='teach'?p.wk:(Math.abs(Math.round((mon-SEM)/6048e5))%2===0?2:3);
+    raw=SEMDAY[w].filter(b=>!b[5]||b[5].includes(pw));
+  } else raw=breakDay(d,p);
   const online=p.kind==='teach'&&p.wk===10;
   const L=raw.map(([s,e,t,k,sub,_])=>{
     const o={s,e,a:mins(s),b:mins(e),t,k,sub:sub||''};
