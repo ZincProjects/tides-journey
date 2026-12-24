@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="438" viewBox="0 0 720 438" font-family="Inter, 'Segoe UI', system-ui, sans-serif">
+  <rect width="720" height="438" rx="16" fill="#021018"/>
+  <text x="360" y="30" text-anchor="middle" fill="#e6f4f6" font-size="17" font-weight="700">Subdomain enumeration — two ways in</text>
+  <text x="360" y="50" text-anchor="middle" fill="#8fb0b8" font-size="11.5">find the hosts that aren't linked from the front page</text>
+
+  <!-- ACTIVE column -->
+  <rect x="24" y="68" width="320" height="300" rx="13" fill="#2a1e10" stroke="#f5c76b" stroke-width="1.6"/>
+  <text x="184" y="94" text-anchor="middle" fill="#f5c76b" font-size="14" font-weight="800">ACTIVE</text>
+  <text x="184" y="112" text-anchor="middle" fill="#cbb488" font-size="11">you talk straight to the target's DNS</text>
+
+  <rect x="40" y="126" width="288" height="68" rx="9" fill="#06202c" stroke="#3a3322" stroke-width="1"/>
+  <text x="54" y="148" fill="#f5c76b" font-size="12.5" font-weight="700" font-family="'JetBrains Mono',monospace">DNS zone transfer (AXFR)</text>
+  <text x="54" y="167" fill="#b9c9cd" font-size="10.5">one misconfigured server dumps every record —</text>
+  <text x="54" y="182" fill="#b9c9cd" font-size="10.5">a jackpot, but locked down almost everywhere now</text>
+
+  <rect x="40" y="204" width="288" height="86" rx="9" fill="#06202c" stroke="#3a3322" stroke-width="1"/>
+  <text x="54" y="226" fill="#f5c76b" font-size="12.5" font-weight="700" font-family="'JetBrains Mono',monospace">Brute-force</text>
+  <text x="54" y="245" fill="#b9c9cd" font-size="10.5">throw a wordlist of guesses at the domain and keep</text>
+  <text x="54" y="260" fill="#b9c9cd" font-size="10.5">the ones that resolve</text>
+  <text x="54" y="279" fill="#9fd9df" font-size="10.5" font-family="'JetBrains Mono',monospace">dnsenum · ffuf · gobuster  + SecLists</text>
+
+  <rect x="40" y="304" width="288" height="46" rx="9" fill="#3a2a12"/>
+  <text x="184" y="325" text-anchor="middle" fill="#f5c76b" font-size="11" font-weight="700">More thorough — but noisy</text>
+  <text x="184" y="341" text-anchor="middle" fill="#cbb488" font-size="10">every query lands in the target's logs</text>
+
+  <!-- PASSIVE column -->
+  <rect x="376" y="68" width="320" height="300" rx="13" fill="#07251a" stroke="#39f29a" stroke-width="1.6"/>
+  <text x="536" y="94" text-anchor="middle" fill="#39f29a" font-size="14" font-weight="800">PASSIVE</text>
+  <text x="536" y="112" text-anchor="middle" fill="#8bc9ac" font-size="11">you never touch the target at all</text>
+
+  <rect x="392" y="126" width="288" height="68" rx="9" fill="#06202c" stroke="#1f4a38" stroke-width="1"/>
+  <text x="406" y="148" fill="#39f29a" font-size="12.5" font-weight="700" font-family="'JetBrains Mono',monospace">Certificate Transparency logs</text>
+  <text x="406" y="167" fill="#b9c9cd" font-size="10.5">every TLS cert is public and lists its hostnames</text>
+  <text x="406" y="182" fill="#b9c9cd" font-size="10.5">in the SAN field — read them at crt.sh</text>
+
+  <rect x="392" y="204" width="288" height="40" rx="9" fill="#06202c" stroke="#1f4a38" stroke-width="1"/>
+  <text x="406" y="223" fill="#39f29a" font-size="12.5" font-weight="700" font-family="'JetBrains Mono',monospace">Search engines</text>
+  <text x="406" y="238" fill="#b9c9cd" font-size="10.5">the site: operator filters to one domain's hosts</text>
+
+  <rect x="392" y="254" width="288" height="36" rx="9" fill="#06202c" stroke="#1f4a38" stroke-width="1"/>
+  <text x="406" y="277" fill="#39f29a" font-size="12.5" font-weight="700" font-family="'JetBrains Mono',monospace">DNS aggregators</text>
+  <text x="596" y="277" text-anchor="end" fill="#b9c9cd" font-size="10.5">VirusTotal, etc.</text>
+
+  <rect x="392" y="304" width="288" height="46" rx="9" fill="#0b2a1e"/>
+  <text x="536" y="325" text-anchor="middle" fill="#39f29a" font-size="11" font-weight="700">Stealthy — zero footprint</text>
+  <text x="536" y="341" text-anchor="middle" fill="#8bc9ac" font-size="10">but only finds what's already public</text>
+
+  <!-- bottom -->
+  <rect x="24" y="384" width="672" height="40" rx="10" fill="#06202c" stroke="#14394a" stroke-width="1.1"/>
+  <text x="360" y="409" text-anchor="middle" fill="#2fd3d9" font-size="11.5" font-weight="700">Run passive first for the free, silent wins — then brute-force to fill the gaps</text>
+</svg>
