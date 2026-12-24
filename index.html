@@ -18,6 +18,8 @@
 .pager button:disabled{opacity:.38;cursor:default}
 .pager .gap{min-width:22px;color:#5c7e86;text-align:center;user-select:none}
 .pager-info{text-align:center;color:#7fa3ab;font:400 13px Inter,sans-serif;margin:2px 0 10px}
+.notice{margin:4px 0 26px;padding:16px 20px;border:1px solid #1f6b54;border-left:4px solid #39f29a;border-radius:12px;background:linear-gradient(90deg,#07251a,#06202c);color:#cfe8ec;font:400 15px/1.6 Inter,sans-serif}
+.notice strong{color:#39f29a;font-weight:600}
 </style>
 </head>
 <body>
@@ -40,6 +42,9 @@
 </section>
 
 <main class="wrap" id="posts">
+  <div class="notice" role="status">
+    <strong>On hiatus.</strong> I'm currently heads-down building a computer vision project, so the daily posts are paused for a little while. I'll keep adding HTB walkthroughs and notes here whenever I can — the full archive stays right below. Thanks for reading. 🌊
+  </div>
   <h2 style="font:700 26px 'Space Grotesk',sans-serif;margin:8px 0 4px">Latest posts</h2>
   <div class="tags" id="tags" role="group" aria-label="Filter by topic"></div>
   <ul class="posts" id="list"><li class="empty">Loading posts…</li></ul>
