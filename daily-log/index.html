@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2027 Daily Log</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#111214);--ink:light-dark(#15171b,#eceae6);--mute:light-dark(#686c73,#9a9ea5);
+--line:light-dark(#e6e6e8,#2a2c31);--card:light-dark(#f4f4f5,#1a1b1f);--acc:light-dark(#e2412a,#ff6b4f);
+--accsoft:light-dark(#fde5df,#3b1f19);--h1:light-dark(#fbd3c9,#4a241c);--h2:light-dark(#f6a08c,#7a3324);--h3:light-dark(#ec6c52,#c24a33);--h4:light-dark(#e2412a,#ff6b4f);
+--cls:light-dark(#3a5bd9,#8ea6ff);--clssoft:light-dark(#e8edfc,#1c2238)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(20px,3vw,40px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.top{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px;border-bottom:1px solid var(--line)}
+.kicker{color:var(--mute);font-size:14px;margin:0 0 4px}
+h1{font-size:clamp(32px,5vw,48px);line-height:1.05;margin:0;font-weight:800;text-wrap:balance}
+h2{font-size:20px;margin:0 0 14px;font-weight:700}
+.nav{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.nb{min-height:44px;min-width:44px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);font-weight:600}
+.nb:disabled{opacity:.35;cursor:default}
+.status{font-size:13px;color:var(--mute);width:100%;text-align:right}
+.main{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(16px,3vw,36px)}
+@media(max-width:860px){.main{grid-template-columns:minmax(0,1fr)}}
+.sheet{display:flex;flex-direction:column;gap:8px}
+.grp{font-size:13px;font-weight:700;color:var(--mute);text-transform:uppercase;letter-spacing:.04em;margin:10px 0 0}
+.row{display:grid;grid-template-columns:52px 36px minmax(0,1fr) auto;align-items:center;gap:12px;width:100%;text-align:left;padding:10px 14px;border-radius:14px;border:1px solid var(--line);background:var(--bg);min-height:60px;transition:background .15s}
+.row .tm{font-size:13px;line-height:1.25;color:var(--mute);font-variant-numeric:tabular-nums}
+.row .tm b{color:var(--ink);font-weight:700;font-size:14px}
+.row .box{width:30px;height:30px;border-radius:9px;border:2px solid var(--line);display:grid;place-items:center;justify-self:center}
+.row .pip{width:6px;height:30px;border-radius:3px;background:var(--cls);justify-self:center}
+.row .pip.free{background:var(--line)}
+.row .pip.inc{background:#2e9e5b}
+.row .t{font-weight:700;font-size:16px;line-height:1.2}
+.row .s{color:var(--mute);font-size:14px}
+.row .fl{font-size:12px;color:var(--mute);white-space:nowrap;text-align:right}
+.row.cls{background:var(--clssoft);border-color:transparent}
+.row.cls .fl{color:var(--cls);font-weight:700}
+.row.soft{background:var(--card);border-color:transparent}
+.row.soft .t{font-weight:600}
+.row.on{background:var(--accsoft);border-color:transparent}
+.row.on .box{background:var(--acc);border-color:var(--acc)}
+.row.on .box::after{content:"";width:9px;height:16px;border:solid #fff;border-width:0 3px 3px 0;transform:translateY(-2px) rotate(45deg)}
+.row.on .t{text-decoration:line-through;text-decoration-thickness:2px;text-decoration-color:var(--acc)}
+.row.now{outline:2px solid var(--acc);outline-offset:-1px}
+.row.now .fl,.row.next .fl{color:var(--acc);font-weight:800}
+.row.past:not(.on){opacity:.6}
+.row:disabled{cursor:default}
+.satnote{padding:14px;border-radius:14px;background:var(--card);color:var(--mute)}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:18px}
+.num{background:var(--card);border-radius:14px;padding:12px 14px}
+.num .l{font-size:13px;color:var(--mute)}
+.step{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:4px}
+.step b{font-size:28px;font-weight:800;font-variant-numeric:tabular-nums}
+.step button{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--bg);font-size:20px;font-weight:700}
+.num input{width:100%;font:800 24px Archivo,sans-serif;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:6px 10px;margin-top:4px;min-height:44px}
+.side{display:flex;flex-direction:column;gap:16px}
+.card{background:var(--card);border-radius:18px;padding:18px}
+.nowcard .lab{font-size:13px;color:var(--mute);font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+.nowcard .what{font-size:24px;font-weight:800;line-height:1.15;margin:2px 0}
+.nowcard .when{color:var(--mute);font-size:14px}
+.nowcard .nx{margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+.nowcard .nx .what{font-size:18px}
+.ringwrap{display:grid;grid-template-columns:150px minmax(0,1fr);gap:18px;align-items:center}
+.ring{position:relative;width:150px;height:150px}
+.ring svg{width:150px;height:150px;transform:rotate(-90deg)}
+.ring .c{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.ring .c b{font-size:38px;font-weight:800;line-height:1}
+.ring .c span{font-size:13px;color:var(--mute)}
+.big{font-size:44px;font-weight:800;line-height:1}
+.mute{color:var(--mute);font-size:14px}
+.timer{text-align:center}
+.timer .clock{font-size:clamp(52px,8vw,72px);font-weight:800;font-variant-numeric:tabular-nums;line-height:1;margin:6px 0 4px}
+.timer .mode{font-weight:700;color:var(--acc)}
+.tb{display:flex;gap:8px;justify-content:center;margin-top:12px;flex-wrap:wrap}
+.tb button{min-height:44px;padding:0 18px;border-radius:12px;border:1px solid var(--line);background:var(--bg);font-weight:700}
+.tb .go{background:var(--acc);color:#fff;border-color:var(--acc)}
+.streaks{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+@media(max-width:860px){.streaks{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.sk{border:1px solid var(--line);border-radius:16px;padding:14px}
+.sk .n{font-size:clamp(36px,5vw,48px);font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+.sk .n small{font-size:15px;font-weight:600;color:var(--mute);margin-left:4px}
+.sk .best{font-size:13px;color:var(--mute);margin-top:6px}
+.sk.hot .n{color:var(--acc)}
+.lower{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(16px,3vw,36px)}
+@media(max-width:860px){.lower{grid-template-columns:minmax(0,1fr)}}
+.heat{display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,1fr);gap:4px;overflow-x:auto;padding-bottom:4px}
+.heat i{display:block;width:clamp(12px,2.2vw,20px);aspect-ratio:1;border-radius:4px;background:var(--card)}
+.heat i.x{background:transparent}
+.heat i.l1{background:var(--h1)}.heat i.l2{background:var(--h2)}.heat i.l3{background:var(--h3)}.heat i.l4{background:var(--h4)}
+.heat i.sel{outline:2px solid var(--ink);outline-offset:1px}
+.legend{display:flex;gap:4px;align-items:center;font-size:13px;color:var(--mute);margin-top:10px}
+.legend i{width:12px;height:12px;border-radius:3px;display:inline-block}
+table{width:100%;border-collapse:collapse}
+td{padding:9px 0;border-bottom:1px solid var(--line)}
+td:last-child{text-align:right;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.bar{height:6px;border-radius:3px;background:var(--line);margin-top:5px;overflow:hidden}
+.bar span{display:block;height:100%;background:var(--acc)}
+.foot{color:var(--mute);font-size:13px;border-top:1px solid var(--line)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap top">
+  <div>
+    <p class="kicker" id="kicker">Daily log</p>
+    <h1 id="title">Today</h1>
+  </div>
+  <div class="nav">
+    <button class="nb" id="prev" aria-label="Previous day">‹</button>
+    <button class="nb" id="today">Today</button>
+    <button class="nb" id="next" aria-label="Next day">›</button>
+  </div>
+  <div class="status" id="status">Loading…</div>
+</div></header>
+
+<section class="band"><div class="wrap main">
+  <div>
+    <div class="sheet" id="sheet"></div>
+    <div class="nums" id="nums"></div>
+  </div>
+  <div class="side">
+    <div class="card nowcard" id="nowcard"></div>
+    <div class="card ringwrap">
+      <div class="ring">
+        <svg viewBox="0 0 150 150"><circle cx="75" cy="75" r="64" fill="none" stroke="var(--line)" stroke-width="14"/><circle id="arc" cx="75" cy="75" r="64" fill="none" stroke="var(--acc)" stroke-width="14" stroke-linecap="round" stroke-dasharray="402.1" stroke-dashoffset="402.1" style="transition:stroke-dashoffset .5s"/></svg>
+        <div class="c"><b id="pct">0%</b><span id="pctsub">0 of 0</span></div>
+      </div>
+      <div>
+        <div class="mute">Best current streak</div>
+        <div class="big" id="topStreak">0</div>
+        <div class="mute" id="topName">days</div>
+      </div>
+    </div>
+    <div class="card timer">
+      <div class="mode" id="tmode">Focus · 50 min</div>
+      <div class="clock" id="tclock">50:00</div>
+      <div class="mute" id="tcount">0 focus blocks today</div>
+      <div class="tb">
+        <button class="go" id="tgo">Start</button>
+        <button id="treset">Reset</button>
+        <button id="tskip">Skip</button>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>Streaks</h2>
+  <div class="streaks" id="streaks"></div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap lower">
+  <div>
+    <h2>Last 18 weeks</h2>
+    <div class="heat" id="heat"></div>
+    <div class="legend">Less <i style="background:var(--card)"></i><i style="background:var(--h1)"></i><i style="background:var(--h2)"></i><i style="background:var(--h3)"></i><i style="background:var(--h4)"></i> More · tap a day to open it</div>
+  </div>
+  <div>
+    <h2 id="weekTitle">This week</h2>
+    <table><tbody id="week"></tbody></table>
+  </div>
+</div></section>
+
+<footer class="band foot"><div class="wrap"><div class="tb" style="justify-content:flex-start;margin:0 0 14px"><button id="export">Download backup</button><button id="importBtn">Restore backup</button><button id="wipe">Start fresh</button><input type="file" id="importFile" accept=".json,application/json" hidden></div>Your log lives in Edge on this laptop. Download a backup every week or so — clearing browser data would wipe it. Saturday is your free day: only “Clean” and “Sleep” count, so it never breaks a streak. Today’s unticked items don’t break a streak until the day is over. Use › to look ahead at any future day’s schedule (ticking opens on the day). Semester dates follow NTU’s AY2026–27 calendar: Week 1 starts 11 Jan, recess week 1–5 Mar, exams 19 Apr–7 May. Public holidays show as light days.</div></footer>
+
+<script>
+{
+/* one-time clean slate for 2027 — wipes the old log once, then never again */
+const RESETTAG='2027-clean';
+try{if(localStorage.getItem('log2027reset')!==RESETTAG){['log2027','log2027timer','log2027backup'].forEach(k=>localStorage.removeItem(k));localStorage.setItem('log2027reset',RESETTAG)}}catch(e){}
+
+const START=new Date(2026,10,30);
+const END=new Date(2027,11,31);
+const NEWPLAN=new Date(2026,11,11);   // schedule-based plan starts here
+const SEM=new Date(2027,0,11);        // Week 1, Monday (NTU calendar)
+const SC1006_EXAM=new Date(2027,3,27);
+const HOL={'2026-12-25':'Christmas Day','2027-01-01':'New Year’s Day','2027-02-08':'Chinese New Year (in lieu)','2027-03-10':'Hari Raya Puasa','2027-03-26':'Good Friday'};
+const pad=n=>String(n).padStart(2,'0');
+const key=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const add=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);
+const today=()=>{const t=new Date();return new Date(t.getFullYear(),t.getMonth(),t.getDate())};
+const DOW=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const WO={0:'Long session · 45–60 min + stretch',1:'Push + core',2:'Legs · keep it short',3:'Cardio intervals + core',4:'Pull + core',5:'Full body circuit'};
+const phase=d=>{if(d.getFullYear()<2027)return'Phase 1 · HTB Academy / PortSwigger';const m=d.getMonth();return m<2?'Phase 1 · HTB Academy / PortSwigger':m<5?'Phase 2 · AI / LLM security':m<8?'Phase 3 · HTB & CTFs':'Phase 4 · AI bug bounty & write-ups'};
+
+/* ---------- old plan (30 Nov – 10 Dec), kept so past days still read correctly ---------- */
+const ROT={0:['Weekly review · 30 min','CC0001 / ML0004 work'],1:['SC1007 Data Structures','SC1008 C/C++'],2:['SC2000 Prob & Stats','SC1006 Comp. Architecture'],3:['SC1007 Data Structures','SC2003 OODP'],4:['SC1008 C/C++','SC2000 Prob & Stats'],5:['SC1006 Comp. Architecture','SC1002 AI Foundation']};
+const PREP=[[7,['SC1008 C — pointers & memory','SC1008 C — 30 small programs']],[14,['SC1007 linked list / stack / queue','SC1007 LeetCode easy']]];
+const oldSubjects=d=>{const w=d.getDay();if(w===0)return ROT[0];if(d.getFullYear()===2026&&d.getMonth()===11){for(const[e,s]of PREP)if(d.getDate()<=e)return s}return ROT[w]||['',''];};
+function oldHabits(d){
+  const w=d.getDay(),L=[];
+  if(w!==6)L.push({id:'workout',t:'Workout',s:WO[w]});
+  if(w>=1&&w<=5)L.push({id:'morning',t:'Morning study block',s:'Preview + Anki + problems, 1 hr'});
+  if(w!==6){const s=oldSubjects(d);L.push({id:'deep1',t:w===0?'Sunday block 1':'Deep block 1',s:s[0],f:w===0?'':'50 min'},{id:'deep2',t:w===0?'Sunday block 2':'Deep block 2',s:s[1],f:w===0?'':'50 min'});
+    L.push({id:'cyber',t:'Cyber lab',s:phase(d),f:'30–60 min'},{id:'anki',t:'Anki review',s:'Clear today’s cards'});}
+  L.push({id:'clean',t:'Clean day',s:'Never miss twice'},{id:'sleep',t:'Asleep by 11:30',s:'Phone out of the bedroom'});
+  return L;
+}
+
+/* ---------- where in the year is this day? ---------- */
+function period(d){const p=basePeriod(d),h=HOL[key(d)];if(!h)return p;if(p.kind==='teach')return{kind:'break',label:'Public holiday · '+h,sub:['Light review · weakest topic this week','Catch up on any missed tutorial'],cy:30};return Object.assign({},p,{label:p.label+' · '+h})}
+function basePeriod(d){
+  if(d<SEM){
+    if(d.getFullYear()===2026){const n=d.getDate();
+      if(n<=17)return{kind:'break',label:'December prep · C/C++',sub:['SC1008 C — pointers & memory','SC1008 C — write small programs (aim: 20 this week)'],cy:60};
+      if(n<=24)return{kind:'break',label:'December prep · DSA in C',sub:['SC1007 linked list / stack / queue in C','SC1007 recursion + LeetCode easy'],cy:60};
+      return{kind:'break',label:'December prep · light week',sub:['SC1006 binary, 2’s complement, intro assembly','SC2000 counting & conditional probability'],cy:30};}
+    return{kind:'break',label:'Before Week 1',sub:['SC2003 OOP basics · classes, inheritance','SC1002 search · BFS / DFS / A*  (+ set up Anki decks)'],cy:30};
+  }
+  const i=Math.floor((d-SEM)/864e5/7);
+  if(i<=6)return{kind:'teach',wk:i+1,label:'Week '+(i+1)};
+  if(i===7)return{kind:'break',label:'Recess week',sub:['Catch-up · your weakest module so far','SC1006 problems / past quiz'],cy:60};
+  if(i<=13)return{kind:'teach',wk:i,label:'Week '+i+(i===10?' · online':'')};
+  if(d<=SC1006_EXAM)return{kind:'break',label:'Exam period',sub:['SC1006 past paper · timed','SC1006 redo every mistake'],cy:30,exam:true};
+  return{kind:'break',label:'Holiday',sub:['Project / internship work','Preview next semester'],cy:60};
+}
+
+/* ---------- the semester timetable (Y1S2, from STARS) + study plan ---------- */
+const R=(a,b)=>{const o=[];for(let i=a;i<=b;i++)o.push(i);return o};
+const T2=R(2,13),ML=[1,2,3,4,6,7,9,11,12,13],EVEN=[2,4,6,8,10,12],ODD=[1,3,5,7,9,11,13];
+// k: class | study | cyber | workout | income | free | meal | sleep
+const SEMDAY={
+1:[['07:00','07:30','Workout','workout'],
+   ['08:00','08:50','Cyber block','cyber'],
+   ['09:00','10:10','Morning study · preview the day','study','Skim SC1007 lab brief + SC1006'],
+   ['10:30','12:20','SC1007 Lab','class','HWLAB1'],
+   ['11:30','12:20','SC2000 Tutorial','class','TR+16 · overlaps SC1007 lab',T2],
+   ['12:20','13:20','Lunch','meal'],
+   ['13:30','14:20','SC1006 Lecture','class','LKC-LT'],
+   ['14:30','15:20','SC2003 Tutorial','class','TR+18',T2],
+   ['15:30','16:20','SC1006 Tutorial','class','TR+18',T2],
+   ['16:30','17:20','Review + Anki','study','Rewrite SC1006 from memory'],
+   ['17:30','19:30','Income · tutoring','income'],
+   ['20:00','21:00','Deep study block','study','SC1007 — code this week structure'],
+   ['22:00','23:00','Girlfriend / free','free']],
+2:[['07:00','07:30','Workout','workout'],
+   ['08:30','09:20','SC1008 Tutorial','class','SPL'],
+   ['09:30','10:20','SC1008 Lab','class','SPL'],
+   ['10:30','11:20','SC1007 Tutorial','class','TR+16',T2],
+   ['11:30','12:20','SC1002 Lecture','class','LT2A'],
+   ['12:20','13:30','Lunch','meal'],
+   ['13:30','14:20','Cyber block','cyber'],
+   ['14:30','16:20','SC1007 Lecture','class','LKC-LT'],
+   ['16:30','17:20','SC2000 Lecture','class','LT2A'],
+   ['19:30','20:30','Deep study block','study','SC1007 + SC1008 — redo the lab tasks'],
+   ['20:30','21:00','SC2000 problems','study','3 questions + Anki'],
+   ['21:00','23:00','Rest · girlfriend / free','free']],
+3:[['07:00','07:30','Workout','workout'],
+   ['08:30','09:20','SC1002 Tutorial','class','SWLAB2'],
+   ['09:30','10:20','SC1002 Lab','class','SWLAB2'],
+   ['10:30','11:20','Morning study','study','Prep SC2003 + SC1006 lectures'],
+   ['11:30','13:20','SC2003 Lecture','class','LT1A'],
+   ['12:30','13:20','SC1006 Lecture','class','LT1A · overlaps SC2003 lecture'],
+   ['13:20','14:20','Lunch','meal'],
+   ['14:30','16:20','CC0001 Tutorial','class','LHN-TR+26',T2],
+   ['16:30','17:20','CC0001 / ML0004 work','study','Assignments'],
+   ['17:30','18:20','SC1008 Lecture','class','LT1A'],
+   ['19:30','20:20','SC1006 deep block','study','Both lectures to problems'],
+   ['20:30','21:20','Cyber block','cyber'],
+   ['22:00','23:00','Girlfriend / free','free']],
+4:[['07:00','07:30','Workout','workout'],
+   ['08:00','08:50','Cyber block','cyber'],
+   ['09:00','10:00','SC1007 coding practice','study','Implement the structure + 2–3 LeetCode'],
+   ['10:00','10:50','SC2000 problems','study'],
+   ['11:00','12:00','SC1008 programs','study','Write this week programs'],
+   ['12:00','13:30','Lunch','meal'],
+   ['14:30','16:20','SC1006 Lab','class','HWLAB2 · even weeks',EVEN],
+   ['14:30','16:20','SC2003 Lab','class','SWLAB1 · odd weeks',ODD],
+   ['16:30','17:20','Lab write-up','study','Finish and submit'],
+   ['17:30','18:20','SC1008 Lecture','class','LKC-LT'],
+   ['19:30','20:30','Deep study block','study','Weakest module today'],
+   ['22:00','23:00','Girlfriend / free','free']],
+5:[['07:00','07:30','Workout','workout'],
+   ['08:00','08:50','SC1006 problems','study','Your only final exam · extra practice'],
+   ['09:00','09:50','Cyber block','cyber'],
+   ['10:30','12:20','ML0004 Tutorial','class','LHN-TR+15',ML],
+   ['12:30','16:00','Income · tutoring / freelance','income'],
+   ['16:30','17:20','SC2000 Lecture','class','LT2A'],
+   ['19:00','22:00','Free evening · blog, friends','free']],
+0:[['08:00','09:00','Workout · long','workout'],
+   ['14:00','14:30','Weekly review + scorecard','study','What did I get wrong this week'],
+   ['14:30','15:20','SC1007 + SC2003 tutorial prep','study','For Mon and Tue'],
+   ['15:30','16:20','SC1006 + SC2000 practice','study'],
+   ['16:30','17:20','Plan the week','study'],
+   ['19:00','22:00','Free · blog, plan the week','free']]
+};
+function breakDay(d,p){
+  const w=d.getDay();
+  if(w===0)return[['08:00','09:00','Workout · long','workout'],['14:00','14:30','Weekly review + scorecard','study'],['14:30','15:20',p.sub[0],'study','Light Sunday block'],['19:00','22:00','Free · blog, plan the week','free']];
+  return[['07:00','07:30','Workout','workout'],
+    ['09:00','09:50',p.sub[0],'study'],
+    ['10:00','10:50',p.sub[1],'study'],
+    ['11:00',p.cy>=60?'12:00':'11:30','Cyber block','cyber'],
+    ['14:00','17:00',p.exam?'Light revision / rest':'Free · errands, income setup','free'],
+    ['22:00','23:00','Girlfriend / free','free']];
+}
+const mins=s=>{const[h,m]=s.split(':').map(Number);return h*60+m};
+function blocks(d){
+  const w=d.getDay(),p=period(d);
+  if(w===6)return[{s:'23:30',e:'23:59',a:mins('23:30'),b:mins('23:59'),t:'Phone out, asleep by 11:30',k:'sleep',id:'sleep',sub:''}];
+  let raw;
+  if(p.kind==='teach'){raw=SEMDAY[w].filter(b=>!b[5]||b[5].includes(p.wk));}
+  else raw=breakDay(d,p);
+  const online=p.kind==='teach'&&p.wk===10;
+  const L=raw.map(([s,e,t,k,sub,_])=>{
+    const o={s,e,a:mins(s),b:mins(e),t,k,sub:sub||''};
+    if(k==='workout'){o.id='workout';o.sub=WO[w]}
+    if(k==='study')o.id='b'+s.replace(':','');
+    if(k==='cyber'){o.id='cyber';o.sub=phase(d)}
+    if(k==='class'&&online)o.sub=(o.sub?o.sub+' · ':'')+'online';
+    return o});
+  L.push({s:'23:30',e:'23:59',a:mins('23:30'),b:mins('23:59'),t:'Phone out, asleep by 11:30',k:'sleep',id:'sleep',sub:''});
+  return L.sort((x,y)=>x.a-y.a);
+}
+const ANYTIME=d=>d.getDay()===6?[{id:'clean',t:'Clean day',sub:'Never miss twice'}]:[{id:'anki',t:'Anki review',sub:'Clear today’s cards'},{id:'clean',t:'Clean day',sub:'Never miss twice'}];
+function habits(d){
+  if(d<NEWPLAN)return oldHabits(d);
+  const L=blocks(d).filter(b=>b.id).map(b=>({id:b.id,t:b.t,s:b.sub}));
+  ANYTIME(d).forEach(a=>L.push({id:a.id,t:a.t,s:a.sub}));
+  if(d.getDay()===6&&!L.some(x=>x.id==='sleep'))L.push({id:'sleep',t:'Asleep by 11:30',s:'Phone out of the bedroom'});
+  return L;
+}
+
+const STUDY=['morning','deep1','deep2'];
+const isStudy=id=>STUDY.includes(id)||/^b\d{4}$/.test(id);
+const sched=(d,h)=>{const ids=habits(d).map(x=>x.id);return h==='study'?ids.some(isStudy):ids.includes(h)};
+let store={};
+const day=k=>store[k]||{h:{},n:{}};
+const done=(d,h)=>{const x=day(key(d)).h||{};if(h==='study'){const ids=habits(d).map(x=>x.id).filter(isStudy);return ids.length>0&&ids.every(i=>x[i])}return!!x[h]};
+
+function streak(h){
+  const T=today();let d=T,cur=0,best=0,run=0;
+  if(sched(d,h)&&!done(d,h))d=add(d,-1);
+  for(let i=0;i<900&&d>=START;i++,d=add(d,-1)){if(!sched(d,h))continue;if(done(d,h))cur++;else break}
+  for(let x=new Date(START);x<=T;x=add(x,1)){if(!sched(x,h))continue;if(done(x,h)){run++;if(run>best)best=run}else if(key(x)!==key(T))run=0}
+  return{cur,best:Math.max(best,cur)};
+}
+
+let sel=today();
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+function save(k){try{localStorage.setItem('log2027',JSON.stringify(store))}catch(e){status('Couldn’t save — browser storage is blocked')}}
+function toggle(id){if(sel>today())return;const k=key(sel),x=JSON.parse(JSON.stringify(day(k)));x.h=x.h||{};x.n=x.n||{};x.h[id]=!x.h[id];store[k]=x;save(k);render()}
+function setNum(n,v){const k=key(sel),x=JSON.parse(JSON.stringify(day(k)));x.h=x.h||{};x.n=x.n||{};x.n[n]=Math.max(0,Math.round(Number(v)*100)/100||0);store[k]=x;save(k);render()}
+
+const nowMin=()=>{const t=new Date();return t.getHours()*60+t.getMinutes()};
+const TAG={class:'Class',income:'Income',meal:'',free:'',sleep:''};
+function rowHTML(b,x,st,future){
+  const on=b.id&&x.h&&x.h[b.id];
+  const cls=['row'];
+  if(b.k==='class')cls.push('cls');
+  if(!b.id&&b.k!=='class')cls.push('soft');
+  if(on)cls.push('on');
+  if(st==='now')cls.push('now');if(st==='next')cls.push('next');if(st==='past')cls.push('past');
+  const tm=b.s?'<span class="tm"><b>'+b.s+'</b><br>'+(b.k==='sleep'?'':b.e)+'</span>':'<span class="tm"></span>';
+  const mark=b.id?'<span class="box"></span>':'<span class="pip'+(b.k==='income'?' inc':b.k==='class'?'':' free')+'"></span>';
+  const fl=st==='now'?'Now':st==='next'?'Next':(TAG[b.k]||((b.k==='study'||b.k==='cyber')&&b.a!=null?(b.b-b.a)+' min':''));
+  const inner=tm+mark+'<span><span class="t">'+esc(b.t)+'</span>'+(b.sub?'<br><span class="s">'+esc(b.sub)+'</span>':'')+'</span><span class="fl">'+fl+'</span>';
+  if(b.id)return'<button class="'+cls.join(' ')+'" data-h="'+b.id+'" aria-pressed="'+!!on+'"'+(future?' disabled':'')+'>'+inner+'</button>';
+  return'<div class="'+cls.join(' ')+'">'+inner+'</div>';
+}
+function renderSheet(){
+  const T=today(),k=key(sel),x=day(k),future=sel>T,isT=k===key(T);
+  let html='';
+  if(sel<NEWPLAN){
+    html=oldHabits(sel).map(h=>rowHTML({id:h.id,t:h.t,sub:h.s,k:'study'},x,'',false)).join('');
+    $('sheet').innerHTML=html;$('nowcard').innerHTML='<div class="lab">'+esc(period(sel).label)+'</div><div class="what">Original checklist</div><div class="when">The timed schedule starts Fri 11 Dec · tap › to see it</div>';return;
+  }
+  const L=blocks(sel),n=nowMin();
+  let nextDone=false;
+  const st=b=>{if(!isT)return future?'':'';if(n>=b.a&&n<b.b)return'now';if(b.a>n&&!nextDone){nextDone=true;return'next'}if(b.b<=n)return'past';return''};
+  if(sel.getDay()===6)html='<div class="satnote">Saturday is your free day. Rest, see people, enjoy the bubble tea. Just keep these two:</div>';
+  html+=L.map(b=>rowHTML(b,x,st(b),future)).join('');
+  html+='<div class="grp">Any time today</div>'+ANYTIME(sel).map(a=>rowHTML({id:a.id,t:a.t,sub:a.sub,k:'any'},x,'',future)).join('');
+  $('sheet').innerHTML=html;
+  renderNow(L,isT);
+}
+function renderNow(L,isT){
+  const c=$('nowcard'),p=period(sel);
+  if(!isT){
+    const cl=L.filter(b=>b.k==='class');
+    c.innerHTML='<div class="lab">'+(sel>today()?'Coming up':'That day')+' · '+esc(p.label)+'</div><div class="what">'+(cl.length?cl.length+' class'+(cl.length>1?'es':''):'No classes')+'</div><div class="when">'+(cl.length?'First '+cl[0].s+' · last ends '+cl[cl.length-1].e:(sel.getDay()===6?'Free day':'Study + cyber blocks only'))+'</div>';
+    return;
+  }
+  const n=nowMin(),cur=L.find(b=>n>=b.a&&n<b.b),nx=L.find(b=>b.a>n);
+  const left=b=>{const m=b.b-n;return m>=60?Math.floor(m/60)+'h '+(m%60)+'m left':m+' min left'};
+  const until=b=>{const m=b.a-n;return m>=60?'in '+Math.floor(m/60)+'h '+(m%60)+'m':'in '+m+' min'};
+  let h='<div class="lab">Right now · '+esc(p.label)+'</div>';
+  h+=cur?'<div class="what">'+esc(cur.t)+'</div><div class="when">'+cur.s+'–'+cur.e+' · '+left(cur)+'</div>':'<div class="what">'+(L.length?'Gap · nothing scheduled':'Free day')+'</div><div class="when">'+(L.length?'Good moment for Anki or a walk':'Enjoy it')+'</div>';
+  if(nx)h+='<div class="nx"><div class="lab">Next · '+until(nx)+'</div><div class="what">'+esc(nx.t)+'</div><div class="when">'+nx.s+'–'+nx.e+(nx.sub?' · '+esc(nx.sub):'')+'</div></div>';
+  c.innerHTML=h;
+}
+
+const NUMS=[['problems','Problems solved'],['programs','Programs written'],['writeups','Cyber write-ups']];
+function render(){
+  const T=today(),k=key(sel),x=day(k),hs=habits(sel);
+  const isT=k===key(T),p=period(sel);
+  $('kicker').textContent=(isT?'Today':(sel<T?'Past day':'Coming up'))+' · '+p.label;
+  $('title').textContent=DOW[sel.getDay()]+', '+sel.getDate()+' '+MON[sel.getMonth()]+' '+sel.getFullYear();
+  $('next').disabled=sel>=END;$('prev').disabled=sel<=START;$('today').disabled=isT;
+  renderSheet();
+  const n=x.n||{};
+  $('nums').innerHTML=NUMS.map(([id,l])=>'<div class="num"><div class="l">'+l+'</div><div class="step"><button data-m="'+id+'" aria-label="Minus">−</button><b>'+(Number(n[id])||0)+'</b><button data-p="'+id+'" aria-label="Plus">+</button></div></div>').join('')+'<div class="num"><div class="l">Earned today (S$)</div><input id="earned" type="number" min="0" step="1" inputmode="decimal" value="'+(Number(n.earned)||0)+'"></div>';
+  $('nums').style.display=sel>T?'none':'';
+  const dn=hs.filter(h=>x.h&&x.h[h.id]).length,pp=hs.length?dn/hs.length:0;
+  $('arc').setAttribute('stroke-dashoffset',String(402.1*(1-pp)));
+  $('pct').textContent=Math.round(pp*100)+'%';$('pctsub').textContent=dn+' of '+hs.length+' done';
+  const SK=[['workout','Workout'],['study','Study'],['cyber','Cyber'],['clean','Clean'],['sleep','Sleep']];
+  const ss=SK.map(([id,l])=>[id,l,streak(id)]);
+  const top=ss.reduce((a,b)=>b[2].cur>a[2].cur?b:a);
+  $('topStreak').textContent=top[2].cur;$('topName').textContent=(top[2].cur===1?'day':'days')+' · '+top[1];
+  $('streaks').innerHTML=ss.map(([id,l,s])=>'<div class="sk'+(s.cur>=7?' hot':'')+'"><div class="mute">'+l+'</div><div class="n">'+s.cur+'<small>'+(s.cur===1?'day':'days')+'</small></div><div class="best">Best '+s.best+'</div></div>').join('');
+  const mon=add(T,-((T.getDay()+6)%7)),start=add(mon,-17*7);let cells='';
+  for(let i=0;i<18*7;i++){const d=add(start,i);if(d<START||d>T){cells+='<i class="x"></i>';continue}
+    const h=habits(d),c=h.filter(z=>done(d,z.id)).length,r=h.length?c/h.length:0,lv=r===0?0:r<.34?1:r<.67?2:r<1?3:4;
+    cells+='<i class="'+(lv?'l'+lv:'')+(key(d)===k?' sel':'')+'" data-d="'+key(d)+'" title="'+key(d)+' · '+c+'/'+h.length+'" role="button" tabindex="0"></i>'}
+  $('heat').innerHTML=cells;
+  const wm=add(sel,-((sel.getDay()+6)%7));let w={workout:0,study:0,studyGoal:0,cyber:0,cyberGoal:0,clean:0,problems:0,programs:0,writeups:0,earned:0};
+  for(let i=0;i<7;i++){const d=add(wm,i),y=day(key(d)),hh=y.h||{},nn=y.n||{},ids=habits(d).map(z=>z.id);
+    if(hh.workout&&d.getDay()!==6)w.workout++;
+    ids.filter(isStudy).forEach(id=>{w.studyGoal++;if(hh[id])w.study++});
+    if(ids.includes('cyber'))w.cyberGoal++;if(hh.cyber)w.cyber++;if(hh.clean)w.clean++;
+    w.problems+=Number(nn.problems)||0;w.programs+=Number(nn.programs)||0;w.writeups+=Number(nn.writeups)||0;w.earned+=Number(nn.earned)||0}
+  let total=0;for(const kk in store)total+=Number((store[kk].n||{}).earned)||0;
+  $('weekTitle').textContent='Week of '+wm.getDate()+' '+MON[wm.getMonth()];
+  const Rw=[['Workouts',w.workout,6],['Study blocks',w.study,w.studyGoal||1],['Cyber blocks',w.cyber,w.cyberGoal||1],['Clean days',w.clean,7],['Cyber write-ups',w.writeups,1],['Problems solved',w.problems],['Programs written',w.programs],['Earned this week','S$'+w.earned.toFixed(0)],['Earned since 1 Dec','S$'+total.toFixed(0)]];
+  $('week').innerHTML=Rw.map(([l,v,g])=>'<tr><td>'+l+(g?'<div class="bar"><span style="width:'+Math.min(100,v/g*100)+'%"></span></div>':'')+'</td><td>'+v+(g?' / '+g:'')+'</td></tr>').join('');
+  renderTimer();
+}
+
+$('sheet').addEventListener('click',e=>{const b=e.target.closest('[data-h]');if(b&&!b.disabled)toggle(b.dataset.h)});
+$('nums').addEventListener('click',e=>{const p=e.target.closest('[data-p]'),m=e.target.closest('[data-m]');const n=day(key(sel)).n||{};
+  if(p)setNum(p.dataset.p,(Number(n[p.dataset.p])||0)+1);if(m)setNum(m.dataset.m,(Number(n[m.dataset.m])||0)-1)});
+$('nums').addEventListener('change',e=>{if(e.target.id==='earned')setNum('earned',e.target.value)});
+const openDay=e=>{const c=e.target.closest('[data-d]');if(!c)return;const[y,mo,dd]=c.dataset.d.split('-').map(Number);sel=new Date(y,mo-1,dd);render();window.scrollTo({top:0,behavior:'smooth'})};
+$('heat').addEventListener('click',openDay);
+$('heat').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openDay(e)}});
+$('prev').addEventListener('click',()=>{sel=add(sel,-1);render()});
+$('next').addEventListener('click',()=>{sel=add(sel,1);render()});
+$('today').addEventListener('click',()=>{sel=today();render()});
+document.addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;if(e.key==='ArrowLeft'&&sel>START){sel=add(sel,-1);render()}if(e.key==='ArrowRight'&&sel<END){sel=add(sel,1);render()}});
+
+const FOCUS=50*60e3,BREAK=10*60e3;
+let tm={mode:'focus',left:FOCUS,end:0};
+try{const s=JSON.parse(localStorage.getItem('log2027timer')||'null');if(s&&s.mode)tm=s}catch(e){}
+const tsave=()=>{try{localStorage.setItem('log2027timer',JSON.stringify(tm))}catch(e){}};
+const remaining=()=>tm.end?Math.max(0,tm.end-Date.now()):tm.left;
+function renderTimer(){const r=remaining(),m=Math.floor(r/60000),s=Math.floor(r%60000/1000),txt=pad(m)+':'+pad(s);
+  $('tclock').textContent=txt;$('tmode').textContent=tm.mode==='focus'?'Focus · 50 min':'Break · 10 min';
+  $('tgo').textContent=tm.end?'Pause':'Start';
+  const f=Number((day(key(today())).n||{}).focus)||0;$('tcount').textContent=f+' focus block'+(f===1?'':'s')+' today';
+  document.title=tm.end?txt+' · '+(tm.mode==='focus'?'Focus':'Break'):'2027 Daily Log'}
+function finish(){if(tm.mode==='focus'){const k=key(today()),x=JSON.parse(JSON.stringify(day(k)));x.h=x.h||{};x.n=x.n||{};x.n.focus=(Number(x.n.focus)||0)+1;store[k]=x;save(k);tm={mode:'break',left:BREAK,end:Date.now()+BREAK}}else tm={mode:'focus',left:FOCUS,end:0};tsave();render()}
+$('tgo').addEventListener('click',()=>{if(tm.end){tm.left=remaining();tm.end=0}else tm.end=Date.now()+tm.left;tsave();renderTimer()});
+$('treset').addEventListener('click',()=>{tm={mode:tm.mode,left:tm.mode==='focus'?FOCUS:BREAK,end:0};tsave();renderTimer()});
+$('tskip').addEventListener('click',()=>{tm=tm.mode==='focus'?{mode:'break',left:BREAK,end:0}:{mode:'focus',left:FOCUS,end:0};tsave();renderTimer()});
+const tick=setInterval(()=>{if(tm.end&&remaining()<=0)finish();else if(tm.end)renderTimer()},500);
+let lastDay=key(today());
+const dayWatch=setInterval(()=>{const k=key(today());if(k!==lastDay){if(key(sel)===lastDay)sel=today();lastDay=k;render()}else if(key(sel)===k)renderSheet()},30000);
+
+try{const s=JSON.parse(localStorage.getItem('log2027')||'null');if(s&&typeof s==='object')store=s}catch(e){}
+const status=t=>{$('status').textContent=t};
+function backupAge(){let b=0;try{b=Number(localStorage.getItem('log2027backup'))||0}catch(e){}
+  if(!Object.keys(store).length){status('Saved in this browser');return}
+  const days=b?Math.floor((Date.now()-b)/864e5):null;
+  status(b?('Saved in this browser · last backup '+(days===0?'today':days+(days===1?' day':' days')+' ago')+(days>=7?' — time for a backup':'')):'Saved in this browser · no backup yet')}
+$('export').addEventListener('click',()=>{
+  const blob=new Blob([JSON.stringify({app:'log2027',saved:new Date().toISOString(),store},null,1)],{type:'application/json'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='daily-log-backup-'+key(today())+'.json';document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+  try{localStorage.setItem('log2027backup',String(Date.now()))}catch(e){}backupAge()});
+$('importBtn').addEventListener('click',()=>$('importFile').click());
+$('importFile').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;
+  try{const j=JSON.parse(await f.text());const s=j&&j.store;if(!s||typeof s!=='object')throw 0;
+    for(const k in s)if(/^\d{4}-\d\d-\d\d$/.test(k)&&s[k]&&typeof s[k]==='object')store[k]=s[k];
+    try{localStorage.setItem('log2027',JSON.stringify(store))}catch(e2){}render();status('Backup restored')}
+  catch(err){status('That file isn’t a Daily Log backup')}
+  e.target.value=''});
+$('wipe').addEventListener('click',()=>{
+  if(!confirm('Start fresh? This clears ALL ticks, streaks, focus history and earnings on this device and cannot be undone. Download a backup first if you want to keep it.'))return;
+  store={};['log2027','log2027timer','log2027backup'].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});
+  tm={mode:'focus',left:FOCUS,end:0};tsave();sel=today();render();backupAge();status('Fresh start — everything cleared')});
+render();backupAge();
+}
+</script>
+</body>
+</html>
